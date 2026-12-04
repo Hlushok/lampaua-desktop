@@ -1,6 +1,19 @@
 const { app } = require("electron");
 const path = require("node:path");
 
+// Steam's input module duplicates physical keyboard input in Gaming Mode.
+// Remove only Steam overrides before Electron initializes GTK on Linux.
+if (process.platform === "linux") {
+  for (const name of ["GTK_IM_MODULE", "QT_IM_MODULE"]) {
+    if (process.env[name]?.toLowerCase() === "steam") {
+      console.log(
+        `⌨️ Disabling ${name}=${process.env[name]} (Steam Game Mode)`,
+      );
+      delete process.env[name];
+    }
+  }
+}
+
 // Keep the fork runtime and sandbox while requesting upstream HEVC features.
 if (["win32", "darwin", "linux"].includes(process.platform)) {
   app.commandLine.appendSwitch(

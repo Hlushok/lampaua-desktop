@@ -5,6 +5,7 @@ const which = require("which");
 const path = require("path");
 const playerFinder = require("../playerFinder");
 const uaPlayerSessionBridge = require("../uaPlayerSessionBridge");
+const { FLATPAK_PLAYER_IDS, getFlatpakPaths } = require("../utils/flatpak");
 
 const WHITELIST = {
   // Имена команд без расширения (кросс-платформенные)
@@ -39,8 +40,12 @@ const WHITELIST = {
     "zplayer",
   ]),
 
-  // Конкретные пути к файлам (можно указывать с расширением или без)
-  paths: new Set([]),
+  // Flatpak export scripts have app IDs instead of ordinary command names.
+  paths: new Set(
+    process.platform === "linux"
+      ? FLATPAK_PLAYER_IDS.flatMap((appId) => getFlatpakPaths(appId))
+      : [],
+  ),
 
   // Директории, из которых разрешен запуск любых файлов
   allowedDirectories: new Set([]),
@@ -51,7 +56,8 @@ const sendersWithCleanup = new WeakSet();
 
 function normalizePath(filePath) {
   if (!filePath) return filePath;
-  return path.normalize(filePath).toLowerCase();
+  const normalized = path.normalize(filePath);
+  return process.platform === "win32" ? normalized.toLowerCase() : normalized;
 }
 
 function getFileNameWithoutExtension(filePath) {
