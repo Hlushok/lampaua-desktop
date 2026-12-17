@@ -85,6 +85,9 @@ jobs:
       - name: Verify pinned libmpv input contract
         shell: pwsh
         run: |
+          & ./scripts/verify-electron-extraction.ps1
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify-electron-extraction.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Electron extraction contract failed' }
           powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify-libmpv-input-contract.ps1
           if ($LASTEXITCODE -ne 0) { throw 'libmpv input contract failed' }
           node scripts/verify-libmpv-source-delivery.cjs

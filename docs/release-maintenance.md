@@ -1,5 +1,8 @@
 # LampaUa Desktop 2.x: Release Maintenance
 
+Виправлення Windows-пакування й остаточне приймання 2.1.1:
+[2.1.1-maintenance.md](2.1.1-maintenance.md).
+
 Підготовка повного оновлення 2.1.0, Electron 45.8.1, upstream 1.9.0 і межі
 аудиту build-залежностей: [2.1.0-maintenance.md](2.1.0-maintenance.md).
 
