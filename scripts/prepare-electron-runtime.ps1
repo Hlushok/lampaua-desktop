@@ -18,6 +18,14 @@ function Test-Checksum($Path, $Expected) {
     }
 }
 
+function Expand-ElectronRuntime($ArchivePath, $DestinationPath) {
+    # Windows PowerShell can inherit a newer Microsoft.PowerShell.Archive module
+    # from pwsh whose overwrite overload is unavailable in .NET Framework.
+    # The verified runtime directory is cleared by the caller before extraction.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [System.IO.Compression.ZipFile]::ExtractToDirectory($ArchivePath, $DestinationPath)
+}
+
 if (!(Test-Checksum $archive $manifest.sha256)) {
     $url = "https://github.com/$($manifest.repository)/releases/download/$($manifest.tag)/$($manifest.asset)"
     Invoke-WebRequest -Uri $url -OutFile $archive
@@ -34,7 +42,7 @@ if (!$valid) {
         if ([System.IO.Path]::GetFullPath($runtime) -ne $expected) { throw 'Unsafe Electron cache path' }
         Remove-Item -LiteralPath $runtime -Recurse -Force
     }
-    Expand-Archive -LiteralPath $archive -DestinationPath $runtime -Force
+    Expand-ElectronRuntime $archive $runtime
 }
 node (Join-Path $PSScriptRoot 'verify-electron-runtime.cjs') (Join-Path $runtime 'electron.exe') (Join-Path $runtime 'ffmpeg.dll')
 if ($LASTEXITCODE -ne 0) { throw 'Official Electron runtime verification failed' }
