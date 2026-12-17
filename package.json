@@ -1,7 +1,7 @@
 {
   "name": "lampaua-desktop",
   "productName": "LampaUa",
-  "version": "2.0.5",
+  "version": "2.1.0",
   "description": "Десктопний клієнт LampaUa",
   "repository": {
     "type": "git",
@@ -45,23 +45,23 @@
   },
   "dependencies": {
     "electron-store": "12.0.0",
-    "electron-updater": "6.8.11",
+    "electron-updater": "6.8.12",
     "which": "7.0.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@types/node": "24.19.2",
-    "commit-and-tag-version": "13.3.0",
-    "electron": "45.0.0",
-    "electron-builder": "26.18.0",
-    "eslint": "10.13.0",
-    "eslint-config-prettier": "10.1.8",
-    "globals": "17.13.0",
+    "@types/node": "24.19.5",
+    "commit-and-tag-version": "13.6.0",
+    "electron": "45.8.1",
+    "electron-builder": "26.18.1",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.0",
     "node-addon-api": "8.9.2",
-    "node-gyp": "13.1.0",
-    "prettier": "3.9.10",
+    "node-gyp": "13.2.0",
+    "prettier": "3.10.3",
     "rcedit": "5.0.2",
-    "rolldown": "1.2.15",
+    "rolldown": "1.5.1",
     "typescript": "7.0.2",
     "yaml": "2.9.1"
   },
@@ -100,7 +100,7 @@
         },
         "AppImage"
       ],
-      "icon": "assets/linux.icns",
+      "icon": "assets/linux.png",
       "category": "AudioVideo"
     },
     "mac": {
@@ -161,5 +161,8 @@
     "node_modules/*",
     "!dist/*"
   ],
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.18.1",
+  "resolutions": {
+    "semver@npm:~7.7.3": "npm:7.8.6"
+  }
 }

@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.1.0](https://github.com/Hlushok/lampaua-desktop/compare/v2.0.5...v2.1.0) (2026-12-17)
+
+### Керування Та Сумісність
+
+- Оновлено іконки всіх платформ та інсталяторів спільним логотипом LampaUa KinoHub.
+- Перенесено upstream Desktop до 1.9.0: клавіша F перемикає повний екран вікна,
+  Escape спочатку виходить із нього; введення тексту й системні комбінації збережені.
+- Налаштування відкриваються клавішею T або натисканням правого стика геймпада.
+- У Linux додано пошук і запуск Flatpak-плеєрів та виправлено подвійне введення
+  з фізичної клавіатури в Steam Deck Gaming Mode.
+- Розширено пошук MPV і MPC-HC. TorrServer вибирає релізи MatriX, показує прогрес
+  завантаження та зберігає встановлений файл у разі невдалого оновлення.
+
+### Компоненти Та Надійність
+
+- Оновлено офіційний Electron до 45.8.1, updater до 6.8.12 та інструменти збірки.
+- Оновлено semver до виправлених версій; аудит production-залежностей проходить
+  без вимкнення перевірки безпеки.
+- Збережено інтеграцію MPV/D3D11, мініатюри й перемотування після відпускання миші,
+  сеанси UA Player, профіль, налаштування та канал автооновлення LampaUa.
+
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
 ## [2.0.5](https://github.com/Hlushok/lampaua-desktop/compare/v2.0.4...v2.0.5) (2026-11-01)

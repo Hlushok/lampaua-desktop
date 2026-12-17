@@ -1,5 +1,8 @@
 # LampaUa Desktop 2.x: Release Maintenance
 
+Підготовка повного оновлення 2.1.0, Electron 45.8.1, upstream 1.9.0 і межі
+аудиту build-залежностей: [2.1.0-maintenance.md](2.1.0-maintenance.md).
+
 Мініатюри, mouse release seeking і буфер TorrServer у 2.0.5:
 [2.0.5-maintenance.md](2.0.5-maintenance.md). Runtime inputs із 2.0.4 збережені;
 після нового UI-коду перевіряється саме фінальний релізний пакет.
