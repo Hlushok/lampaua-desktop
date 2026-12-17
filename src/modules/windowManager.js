@@ -67,7 +67,13 @@ function createWindow() {
   let windowOptions = {
     minWidth: 800,
     minHeight: 600,
-    icon: path.join(__dirname, "..", "..", "assets", "win.ico"),
+    icon: path.join(
+      __dirname,
+      "..",
+      "..",
+      "assets",
+      process.platform === "win32" ? "win.ico" : "linux.png",
+    ),
     webPreferences: {
       preload: path.join(__dirname, "..", "preload.js"),
       nodeIntegration: false,
@@ -239,6 +245,7 @@ function createWindow() {
   setupErrorHandler(mainWindow);
   setupWindowOpenHandler(mainWindow);
   setupNativeFullscreenShortcut(mainWindow);
+  setupFullscreenEvents(mainWindow);
 
   if (process.argv.includes("--dev")) {
     mainWindow.webContents.openDevTools();
@@ -485,6 +492,18 @@ function setupNativeFullscreenShortcut(mainWindow) {
       mainWindow.setFullScreen(!mainWindow.isFullScreen());
     }
   });
+}
+
+// Notify the renderer about native fullscreen transitions so its keyboard
+// shortcuts do not have to guess the current window state.
+function setupFullscreenEvents(mainWindow) {
+  const notify = (isFullscreen) => {
+    if (mainWindow.isDestroyed()) return;
+    mainWindow.webContents.send("window-fullscreen-changed", isFullscreen);
+  };
+
+  mainWindow.on("enter-full-screen", () => notify(true));
+  mainWindow.on("leave-full-screen", () => notify(false));
 }
 
 module.exports = {

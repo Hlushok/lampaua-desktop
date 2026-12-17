@@ -73,11 +73,11 @@ const root = path.resolve(__dirname, "..");
 const versions = {
   "actions/cache": "v6.1.0",
   "actions/checkout": "v7.0.1",
-  "actions/setup-node": "v7.1.0",
+  "actions/setup-node": "v7.2.0",
   "actions/setup-python": "v7.1.0",
   "actions/upload-artifact": "v7.0.2",
   "actions/download-artifact": "v8.0.2",
-  "softprops/action-gh-release": "v3.0.3",
+  "softprops/action-gh-release": "v3.0.6",
 };
 const workflows = new Map();
 for (const name of fs.readdirSync(path.join(root, ".github/workflows"))) {
@@ -153,7 +153,7 @@ assert.equal(
   pkg.scripts["audit:production"],
   "yarn npm audit --all --recursive --environment production --no-deprecations",
 );
-assert.equal(pkg.devDependencies.electron, "45.0.0");
+assert.equal(pkg.devDependencies.electron, "45.8.1");
 assert.equal(workflows.get("build-libmpv.yml").permissions.contents, "read");
 const preservation = workflows.get("preserve-libmpv.yml");
 verifyPreservation(preservation);
