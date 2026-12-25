@@ -51,18 +51,18 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "24.19.5",
-    "commit-and-tag-version": "13.6.0",
-    "electron": "45.8.1",
+    "commit-and-tag-version": "13.6.2",
+    "electron": "45.8.2",
     "electron-builder": "26.18.1",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "node-addon-api": "8.9.2",
     "node-gyp": "13.2.0",
     "prettier": "3.10.3",
     "rcedit": "5.0.2",
     "rolldown": "1.5.1",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "yaml": "2.9.1"
   },
   "author": {
