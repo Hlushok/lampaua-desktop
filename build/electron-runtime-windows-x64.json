@@ -1,14 +1,14 @@
 {
-  "version": "45.8.1",
+  "version": "45.8.3",
   "repository": "electron/electron",
-  "tag": "v45.8.1",
-  "asset": "electron-v45.8.1-win32-x64.zip",
-  "sha256": "79952d052efe63056a11e868b1261585222a2bad42591d92ee90e7c0e10d1178",
-  "ffmpegSha256": "8ce8a057f52a359d65c6a2c3400b1946cac6aea89bd12b66814382dfa5724698",
+  "tag": "v45.8.3",
+  "asset": "electron-v45.8.3-win32-x64.zip",
+  "sha256": "ecd177071a451c969516cc945187ea1c9dcd5c95804c852081e8d36a994c7600",
+  "ffmpegSha256": "e305ae79ab1936069235a0d7488a3f496e865a4e179d802593257064c4a7dfbc",
   "inputs": {
-    "electron.exe": "765fd595df6ec4810fb96ac16881b36aed671e27f0fe25e22178557a44d0d099",
-    "ffmpeg.dll": "8ce8a057f52a359d65c6a2c3400b1946cac6aea89bd12b66814382dfa5724698",
-    "vulkan-1.dll": "3f489071006ba4e78cde976f74cea5a25ee76d4d318742bb15b03bd9ad3e2ae2"
+    "electron.exe": "46d2eafac2b29fd423d87a4c63f017a90fd1b2e45cca274fd6d8c85af6247ec5",
+    "ffmpeg.dll": "e305ae79ab1936069235a0d7488a3f496e865a4e179d802593257064c4a7dfbc",
+    "vulkan-1.dll": "3682b2dcbfb2f89b9063e5cf3a54876eb35e9b4cc9a0c8b5e91491a6e5ee836c"
   },
-  "checksumsUrl": "https://github.com/electron/electron/releases/download/v45.8.1/SHASUMS256.txt"
+  "checksumsUrl": "https://github.com/electron/electron/releases/download/v45.8.3/SHASUMS256.txt"
 }
