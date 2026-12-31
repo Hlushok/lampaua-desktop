@@ -26,7 +26,7 @@ function digest(file) {
 }
 function verifyPackage(sdk, artifacts, commit, variant = "d3d11") {
   assert.ok(
-    ["d3d11", "d3d11-next"].includes(variant),
+    ["d3d11", "d3d11-next", "d3d11-refresh"].includes(variant),
     "Unsupported SDK variant",
   );
   assert.match(

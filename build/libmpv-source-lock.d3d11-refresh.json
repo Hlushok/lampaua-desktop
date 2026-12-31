@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "components": {
+    "amf-headers": {
+      "repository": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF.git",
+      "revision": "57ee0cfb0e1a08d9041f77435653794c1b012be0"
+    },
+    "angle-headers": {
+      "repository": "https://github.com/google/angle.git",
+      "revision": "33d178b87a1a1b5e6b9d6018491dc2b98ca56c85"
+    },
+    "aom": {
+      "repository": "https://aomedia.googlesource.com/aom",
+      "revision": "1ac0eace3fe5dfe4ce32421573ac4c4cc528306c"
+    },
+    "avisynth-headers": {
+      "repository": "https://github.com/AviSynth/AviSynthPlus.git",
+      "revision": "21fdc997f9724b994896ba5520ddf64d677976b3"
+    },
+    "brotli": {
+      "repository": "https://github.com/google/brotli.git",
+      "revision": "eb91887887564007363be8e098a1809bae3967b0"
+    },
+    "bzip2": {
+      "repository": "https://gitlab.com/bzip2/bzip2.git",
+      "revision": "66c46b8c9436613fd81bc5d03f63a61933a4dcc3"
+    },
+    "c-ares": {
+      "repository": "https://github.com/c-ares/c-ares.git",
+      "revision": "7055c52a124ca2e324c9f247fc611b9d1cff52c7"
+    },
+    "cppwinrt": {
+      "repository": "https://github.com/microsoft/cppwinrt.git",
+      "revision": "de3af5715a9c7bf7a188aa16d949888bd2bf72d1"
+    },
+    "curl": {
+      "repository": "https://github.com/curl/curl.git",
+      "revision": "e0d50d555ddabf0bedc5c4d5c2394e4b373d8220"
+    },
+    "dav1d": {
+      "repository": "https://code.videolan.org/videolan/dav1d.git",
+      "revision": "5d6387559f488f5f5216b8d057a917979c768e2b"
+    },
+    "davs2": {
+      "repository": "https://github.com/saindriches/davs2.git",
+      "revision": "f50435051b72c168c2b566c544e27fcff71ba61a"
+    },
+    "fast_float": {
+      "repository": "https://github.com/fastfloat/fast_float.git",
+      "revision": "929d89ad9952347b86b5cbf5d104f546aa30bbc4"
+    },
+    "ffmpeg": {
+      "repository": "https://github.com/FFmpeg/FFmpeg.git",
+      "revision": "76128e4db03178ad74f1283062d0c6c6923a22fc"
+    },
+    "fontconfig": {
+      "repository": "https://gitlab.freedesktop.org/fontconfig/fontconfig.git",
+      "revision": "bf88a6f08347bb60d08c13d4d445d5191f8b87fb"
+    },
+    "freetype2": {
+      "repository": "https://github.com/freetype/freetype.git",
+      "revision": "4f3f5cbab74405377918fc6df3178cb741a9402b"
+    },
+    "fribidi": {
+      "repository": "https://github.com/fribidi/fribidi.git",
+      "revision": "15393e4937aa95bcf865d92143735746aeb654fa"
+    },
+    "gcc-binutils": {
+      "url": "https://ftp.gnu.org/gnu/binutils/binutils-2.45.1.tar.xz",
+      "urlHash": "SHA512=ea030419eba387579ab717be7e3223fc99e93b586860b06003c12489f93441640d4082736f76aa5e98233db4f46e232f536a45e471486de1f5b64e1b827c167e"
+    },
+    "gcc": {
+      "url": "https://ftp.gnu.org/gnu/gcc/gcc-14.4.0/gcc-14.4.0.tar.xz",
+      "urlHash": "SHA512=725ed8bdd43ef1726ffe8b5e8615a13e247fac9575b7626ae013a2975d000ea213212dc414b2f2631ac4785c1c8beca85555222faf9904d3b2fa6a3807a83a15"
+    },
+    "glad": {
+      "repository": "https://github.com/Dav1dde/glad.git",
+      "revision": "77b3de37c6ab0bb4ceec49927e1fc8b30634f7a6"
+    },
+    "glslang": {
+      "repository": "https://github.com/KhronosGroup/glslang.git",
+      "revision": "4f965dc84c1bbcfe95f2f3c2bba42b3a2c39f2e8"
+    },
+    "graphengine": {
+      "repository": "https://github.com/sekrit-twc/graphengine.git",
+      "revision": "d75930072c16c4165403ddcbf40d901617daea38"
+    },
+    "harfbuzz": {
+      "repository": "https://github.com/harfbuzz/harfbuzz.git",
+      "revision": "fbbdd58601307c07e55bd4b1a544ae6477a543c9"
+    },
+    "highway": {
+      "repository": "https://github.com/google/highway.git",
+      "revision": "09c104a2c48e2e7f60ddb7c76b1b608b7a288254"
+    },
+    "lame": {
+      "repository": "https://gitlab.com/shinchiro/lame.git",
+      "revision": "9a5b35c430a2e6d150d65a96c7d7acdd64962a8f"
+    },
+    "lcms2": {
+      "repository": "https://github.com/mm2/Little-CMS.git",
+      "revision": "ca6b3aeeda0830ec9d701e8f121aaa1d031ac7d3"
+    },
+    "libarchive": {
+      "repository": "https://github.com/libarchive/libarchive.git",
+      "revision": "7d7dbe4a4751ee05b7df62834393c2d32303897a"
+    },
+    "libaribcaption": {
+      "repository": "https://github.com/xqq/libaribcaption.git",
+      "revision": "f1fb3be467dab1418a114439e2e74924d93bfbb0"
+    },
+    "libass": {
+      "repository": "https://github.com/libass/libass.git",
+      "revision": "09cf8a213e6e758f65948e6376bde7a1019a0451"
+    },
+    "libbluray": {
+      "repository": "https://code.videolan.org/videolan/libbluray.git",
+      "revision": "c0aaaab2150192aa329dd11c5531db545e5d902b"
+    },
+    "libbs2b": {
+      "repository": "https://github.com/alexmarsev/libbs2b.git",
+      "revision": "5ca2d59888df047f1e4b028e3a2fd5be8b5a7277"
+    },
+    "libdvdcss": {
+      "repository": "https://code.videolan.org/videolan/libdvdcss.git",
+      "revision": "7297dc120a213e4e3d13e03001acc54c8eae000b"
+    },
+    "libdvdnav": {
+      "repository": "https://code.videolan.org/videolan/libdvdnav.git",
+      "revision": "b18d9e7d136a198a5e84d85697e4a675c5d84e4a"
+    },
+    "libdvdread": {
+      "repository": "https://code.videolan.org/videolan/libdvdread.git",
+      "revision": "5185dfa272e9a236b62d813ddcbb0be32b96dc9b"
+    },
+    "libiconv": {
+      "url": "https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.19.1.tar.gz",
+      "urlHash": "SHA256=9A06844846D664D7122161700C10A64480D7C7BCEAD3091925A785B38C91EDAB"
+    },
+    "libjpeg": {
+      "repository": "https://github.com/libjpeg-turbo/libjpeg-turbo.git",
+      "revision": "2e26c3c88078bd1a6cd3bc659c82cdabe3f13f8d"
+    },
+    "libjxl": {
+      "repository": "https://github.com/libjxl/libjxl.git",
+      "revision": "191cf7e134add38459a460624ddb5fe7a16a176c"
+    },
+    "libmodplug": {
+      "repository": "https://github.com/Konstanty/libmodplug.git",
+      "revision": "e1930a2f23607ae1af0ed2362bcc9e49293e2fc7"
+    },
+    "libmysofa": {
+      "repository": "https://github.com/hoene/libmysofa.git",
+      "revision": "648eed03472e6720a1ea45d1a1f86c4efb569ff9"
+    },
+    "libopenmpt": {
+      "url": "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.10+release.autotools.tar.gz",
+      "urlHash": "SHA256=976D259288C40CD285771F77D09EFF3D02514511D5677ECFCFB53BE5013317E2"
+    },
+    "libplacebo": {
+      "repository": "https://github.com/haasn/libplacebo.git",
+      "revision": "8c3c0579afd1fdc42dddc7fc403de715e0b8da68"
+    },
+    "libpng": {
+      "repository": "https://github.com/glennrp/libpng.git",
+      "revision": "cd08bc1a156bbea2a981977936c7405d985a06f6"
+    },
+    "libpsl": {
+      "repository": "https://github.com/rockdaboot/libpsl.git",
+      "revision": "8bffc2bfcb7e3bbf768d51fb4d375dcec0509344"
+    },
+    "libsamplerate": {
+      "repository": "https://github.com/libsndfile/libsamplerate.git",
+      "revision": "0844c208f683527c08ea8a80acc13b398aa9c8bf"
+    },
+    "libsdl2": {
+      "repository": "https://github.com/libsdl-org/SDL.git",
+      "revision": "978a6f7125d5e405b10380542095a5ded5827256"
+    },
+    "libsixel": {
+      "repository": "https://github.com/saitoha/libsixel.git",
+      "revision": "af12e5bc6f3f69ad83479da85ddb371420da9b17"
+    },
+    "libsoxr": {
+      "repository": "https://gitlab.com/shinchiro/soxr.git",
+      "revision": "945b592b70470e29f917f4de89b4281fbbd540c0"
+    },
+    "libsrt": {
+      "repository": "https://github.com/Haivision/srt.git",
+      "revision": "562958a9947b6fb08cdd5cf4a5b6698dcd7afa36"
+    },
+    "libssh": {
+      "repository": "https://gitlab.com/libssh/libssh-mirror.git",
+      "revision": "1b94c5a49b4b9a382acaf80c8e912719c1da3347"
+    },
+    "libudfread": {
+      "repository": "https://code.videolan.org/videolan/libudfread.git",
+      "revision": "8394f9d70c83138e87a688b65af07f4caa6119ec"
+    },
+    "libunibreak": {
+      "repository": "https://github.com/adah1972/libunibreak.git",
+      "revision": "9266fa15190eb2017476e6315b5176143a8f80b3"
+    },
+    "libva": {
+      "repository": "https://github.com/intel/libva.git",
+      "revision": "ef55beca983c7a6b0fa43ca6ae45a5a8e27a5a42"
+    },
+    "libvpl": {
+      "repository": "https://github.com/intel/libvpl.git",
+      "revision": "614c133fb0996eb3058af8ad297cbe7c8db01b31"
+    },
+    "libvpx": {
+      "repository": "https://chromium.googlesource.com/webm/libvpx.git",
+      "revision": "c178e2fa2dce5e72d48414952b0b7595f6f4492e"
+    },
+    "libwebp": {
+      "repository": "https://chromium.googlesource.com/webm/libwebp.git",
+      "revision": "c5f0949192bac39ea19433f76b18731c12fb532b"
+    },
+    "libxml2": {
+      "repository": "https://github.com/GNOME/libxml2.git",
+      "revision": "83ef3a465137a5cbddd9a41a3f426ffb105d6510"
+    },
+    "libzimg": {
+      "repository": "https://github.com/sekrit-twc/zimg.git",
+      "revision": "61d7ab240bcb28a8f3161d36a7d27fb1a0576167"
+    },
+    "libzvbi": {
+      "repository": "https://github.com/zapping-vbi/zvbi.git",
+      "revision": "a7a1db62b7729c9023fbcbae3cc00d1361748833"
+    },
+    "luajit": {
+      "repository": "https://github.com/openresty/luajit2.git",
+      "revision": "c1abd73cceb8b1decb1d0a1db04103e5850b0999"
+    },
+    "lzo": {
+      "url": "https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz",
+      "urlHash": "SHA1=4924676a9bae5db58ef129dc1cebce3baa3c4b5d"
+    },
+    "mingw-w64": {
+      "repository": "https://github.com/mingw-w64/mingw-w64.git",
+      "revision": "9340806a5fb514b0e74b54d2350ca45158894e44"
+    },
+    "mujs": {
+      "repository": "https://codeberg.org/ccxvii/mujs.git",
+      "revision": "a968144dcf3516635e3cb02d1849ccb4401d3668"
+    },
+    "nghttp2": {
+      "repository": "https://github.com/nghttp2/nghttp2.git",
+      "revision": "4d0725b62fd4c1b9d950340a5e469a8ffb44a671"
+    },
+    "nghttp3": {
+      "repository": "https://github.com/ngtcp2/nghttp3.git",
+      "revision": "c0d7439ca857c5b15ca8fd4ecd5699e378d89c0a"
+    },
+    "ngtcp2": {
+      "repository": "https://github.com/ngtcp2/ngtcp2.git",
+      "revision": "4f5ce7f003b4a2ef8796022ca24b0d52c935c158"
+    },
+    "nvcodec-headers": {
+      "repository": "https://github.com/FFmpeg/nv-codec-headers.git",
+      "revision": "f2053071ea93137255b6dcf42e9b4c9e0965a44e"
+    },
+    "ogg": {
+      "repository": "https://github.com/xiph/ogg.git",
+      "revision": "06a5e0262cdc28aa4ae6797627a783b5010440f0"
+    },
+    "openal-soft": {
+      "repository": "https://github.com/kcat/openal-soft.git",
+      "revision": "7c90e3b586c97c0ed1fb3bc82dc02462645d0103"
+    },
+    "openssl": {
+      "repository": "https://github.com/openssl/openssl.git",
+      "revision": "f6db0d73f0dc49388fd006c0e906e43d99feaadc"
+    },
+    "opus-dnn": {
+      "url": "https://media.xiph.org/opus/models/opus_data-8a07d57c4fce6fb30f23b3e0d264004e04f1d7b421f5392ef61543d021a439af.tar.gz",
+      "urlHash": "SHA256=8a07d57c4fce6fb30f23b3e0d264004e04f1d7b421f5392ef61543d021a439af"
+    },
+    "opus": {
+      "repository": "https://github.com/xiph/opus.git",
+      "revision": "02ba31e11009478dfde4a0604f2e56a8cefd7548"
+    },
+    "rubberband": {
+      "repository": "https://github.com/breakfastquay/rubberband.git",
+      "revision": "4b373f4502b64ce33aaceb7a6b1fe6283e070715"
+    },
+    "shaderc": {
+      "repository": "https://github.com/google/shaderc.git",
+      "revision": "3a6c74a0bd91523d55f9b7a134a5e87a353743c1"
+    },
+    "speex": {
+      "repository": "https://github.com/xiph/speex.git",
+      "revision": "09b569d1b437e5edccf3406a38714ad795e46d38"
+    },
+    "spirv-cross": {
+      "repository": "https://github.com/KhronosGroup/SPIRV-Cross.git",
+      "revision": "41c2648c7d1d45b9c97922af2f6ad75e26802c29"
+    },
+    "spirv-headers": {
+      "repository": "https://github.com/KhronosGroup/SPIRV-Headers.git",
+      "revision": "ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e"
+    },
+    "spirv-tools": {
+      "repository": "https://github.com/KhronosGroup/SPIRV-Tools.git",
+      "revision": "4276f839c27e956aa71fe0e509b149070c3bfcfa"
+    },
+    "subrandr": {
+      "repository": "https://github.com/afishhh/subrandr.git",
+      "revision": "caf1dc6b85ed47da45a0e33185c4fbfb1adb5616"
+    },
+    "svtav1": {
+      "repository": "https://github.com/AOMediaCodec/SVT-AV1.git",
+      "revision": "2b58f5bf1c63c14972979094cb7eed2f99f6a1ad"
+    },
+    "uavs3d": {
+      "repository": "https://github.com/uavs3/uavs3d.git",
+      "revision": "0e20d2c291853f196c68922a264bcd8471d75b68"
+    },
+    "uchardet": {
+      "repository": "https://gitlab.freedesktop.org/uchardet/uchardet.git",
+      "revision": "06029ec3340cdf6bf9a6a537dafb3f39eda0560e"
+    },
+    "vapoursynth": {
+      "repository": "https://github.com/vapoursynth/vapoursynth.git",
+      "revision": "e46204429041e95a881b61eedddd46c08f9a307c"
+    },
+    "vorbis": {
+      "repository": "https://github.com/xiph/vorbis.git",
+      "revision": "1b75110b5a2754ba1931d82dd83cb822b266a21d"
+    },
+    "vulkan-header": {
+      "repository": "https://github.com/KhronosGroup/Vulkan-Headers.git",
+      "revision": "b32b336a4e540ca06c830c48deee337b6f5bca20"
+    },
+    "vulkan": {
+      "repository": "https://github.com/KhronosGroup/Vulkan-Loader.git",
+      "revision": "b56f13ff99988510f25a1a902ad24b78baee49cf"
+    },
+    "x264": {
+      "repository": "https://code.videolan.org/videolan/x264.git",
+      "revision": "0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee"
+    },
+    "x265": {
+      "repository": "https://github.com/Multicorewareinc/x265.git",
+      "revision": "e56be9d796116b69c4331611fb738a31fb412480"
+    },
+    "xxhash": {
+      "repository": "https://github.com/Cyan4973/xxHash.git",
+      "revision": "2ec67caeb18ec15ae60c0853174331089acddfc0"
+    },
+    "xz": {
+      "repository": "https://github.com/tukaani-project/xz.git",
+      "revision": "59fe283691c0d18793e3aad43cdf45ea700a3972"
+    },
+    "zlib": {
+      "repository": "https://github.com/zlib-ng/zlib-ng.git",
+      "revision": "a77d3fdf14f01c9077e031e6a4088ba995c9837d"
+    },
+    "zstd": {
+      "repository": "https://github.com/meta/zstd.git",
+      "revision": "9943ea1f2693dc150750b9b90ab728544431091d"
+    },
+    "mpv": {
+      "repository": "https://github.com/mpv-player/mpv.git",
+      "revision": "26d96d4092fd89037b14eb8cf6d873bda23e0a05"
+    }
+  }
+}

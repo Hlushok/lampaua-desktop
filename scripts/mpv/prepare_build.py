@@ -97,7 +97,12 @@ def prepare(recipes, scripts, config, lock):
                      f'    {source_patch_command(name, config)}\n    CONFIGURE_COMMAND')
     if config.get("sourcePatches"):
         enable_d3d11_recipe(recipes / "packages/mpv.cmake")
-    if config.get("nativeD3d11"):
+    if config.get("recipeFfmpegOpenGLRemoved"):
+        # The refreshed donor already removed this obsolete configure option.
+        # Keep historical recipes and their strict one-replacement check intact.
+        if "--enable-opengl" in (recipes / "packages/ffmpeg.cmake").read_text(encoding="utf-8"):
+            raise ValueError("Refreshed FFmpeg recipe still enables removed OpenGL device")
+    elif config.get("nativeD3d11"):
         update_native_ffmpeg_recipe(recipes / "packages/ffmpeg.cmake")
     # Do not perform an unrelated floating release lookup while configuring.
     replace_once(recipes / "packages" / "CMakeLists.txt", "    mpv-release\n", "")

@@ -59,7 +59,7 @@ def verify_image(image, get=download):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=("baseline", "d3d11", "d3d11-next"), required=True)
+    parser.add_argument("--variant", choices=("baseline", "d3d11", "d3d11-next", "d3d11-refresh"), required=True)
     args = parser.parse_args()
     config_path, _ = variant_paths(Path(__file__).resolve().parents[2], args.variant)
     image = verify_image(json.loads(config_path.read_text(encoding="utf-8"))["container"])

@@ -19,6 +19,8 @@ def variant_paths(root, variant):
         return root / "build/libmpv-source-build.d3d11.json", root / "dist/libmpv-own-d3d11"
     if variant == "d3d11-next":
         return root / "build/libmpv-source-build.d3d11-next.json", root / "dist/libmpv-own-d3d11-next"
+    if variant == "d3d11-refresh":
+        return root / "build/libmpv-source-build.d3d11-refresh.json", root / "dist/libmpv-own-d3d11-refresh"
     raise ValueError(f"Unsupported build variant: {variant}")
 
 
@@ -152,7 +154,7 @@ if __name__ == "__main__":
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--check-repository", action="store_true")
-    parser.add_argument("--variant", choices=("baseline", "d3d11", "d3d11-next"), default="baseline")
+    parser.add_argument("--variant", choices=("baseline", "d3d11", "d3d11-next", "d3d11-refresh"), default="baseline")
     args = parser.parse_args()
     if args.check_repository:
         print(f"Build checkout revision: {repository_revision(args.root)}")

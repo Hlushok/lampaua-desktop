@@ -51,18 +51,18 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "24.19.5",
-    "commit-and-tag-version": "13.6.0",
-    "electron": "45.8.1",
+    "commit-and-tag-version": "13.6.3",
+    "electron": "45.8.3",
     "electron-builder": "26.18.1",
     "eslint": "10.17.0",
-    "eslint-config-prettier": "10.2.0",
-    "globals": "17.15.0",
+    "eslint-config-prettier": "10.3.0",
+    "globals": "17.15.1",
     "node-addon-api": "8.9.2",
     "node-gyp": "13.2.0",
     "prettier": "3.10.3",
     "rcedit": "5.0.2",
-    "rolldown": "1.5.1",
-    "typescript": "7.0.2",
+    "rolldown": "1.6.0",
+    "typescript": "7.1.2",
     "yaml": "2.9.1"
   },
   "author": {
@@ -163,6 +163,10 @@
   ],
   "packageManager": "yarn@4.18.1",
   "resolutions": {
-    "semver@npm:~7.7.3": "npm:7.8.6"
+    "semver@npm:~7.7.3": "npm:7.8.6",
+    "app-builder-lib/tar": "npm:8.2.3",
+    "node-gyp/tar": "npm:8.2.3",
+    "app-builder-lib/minimatch": "npm:11.0.31",
+    "@electron/universal/minimatch": "npm:11.0.31"
   }
 }

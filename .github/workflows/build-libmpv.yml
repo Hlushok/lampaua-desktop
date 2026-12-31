@@ -6,7 +6,7 @@ on:
       variant:
         description: "Preserved baseline, accepted D3D11, or new upstream-native candidate"
         type: choice
-        options: [baseline, d3d11, d3d11-next]
+        options: [baseline, d3d11, d3d11-next, d3d11-refresh]
         default: baseline
       target:
         description: "mpv builds the SDK; ngtcp2 only diagnoses the QUIC backend"
@@ -42,16 +42,16 @@ jobs:
       image: ${{ needs.environment.outputs.image }}
     env:
       LAMPAUA_MPV_VARIANT: ${{ inputs.variant }}
-      MPV_WORK: ${{ inputs.variant == 'd3d11-next' && '.cache/libmpv-own-d3d11-next' || inputs.variant == 'd3d11' && '.cache/libmpv-own-d3d11' || '.cache/libmpv-own' }}
-      MPV_OUTPUT: ${{ inputs.variant == 'd3d11-next' && 'dist/libmpv-own-d3d11-next' || inputs.variant == 'd3d11' && 'dist/libmpv-own-d3d11' || 'dist/libmpv-own' }}
-      MPV_CONFIG: ${{ inputs.variant == 'd3d11-next' && 'build/libmpv-source-build.d3d11-next.json' || inputs.variant == 'd3d11' && 'build/libmpv-source-build.d3d11.json' || 'build/libmpv-source-build.json' }}
+      MPV_WORK: ${{ inputs.variant == 'd3d11-refresh' && '.cache/libmpv-own-d3d11-refresh' || inputs.variant == 'd3d11-next' && '.cache/libmpv-own-d3d11-next' || inputs.variant == 'd3d11' && '.cache/libmpv-own-d3d11' || '.cache/libmpv-own' }}
+      MPV_OUTPUT: ${{ inputs.variant == 'd3d11-refresh' && 'dist/libmpv-own-d3d11-refresh' || inputs.variant == 'd3d11-next' && 'dist/libmpv-own-d3d11-next' || inputs.variant == 'd3d11' && 'dist/libmpv-own-d3d11' || 'dist/libmpv-own' }}
+      MPV_CONFIG: ${{ inputs.variant == 'd3d11-refresh' && 'build/libmpv-source-build.d3d11-refresh.json' || inputs.variant == 'd3d11-next' && 'build/libmpv-source-build.d3d11-next.json' || inputs.variant == 'd3d11' && 'build/libmpv-source-build.d3d11.json' || 'build/libmpv-source-build.json' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Check refreshed candidate environment before compilation
-        if: inputs.variant == 'd3d11' || inputs.variant == 'd3d11-next'
+        if: inputs.variant != 'baseline'
         shell: bash
         run: |
           python3 scripts/mpv/preflight_environment.py --config "$MPV_CONFIG" --output "$MPV_WORK/environment.json"
@@ -80,7 +80,7 @@ jobs:
         if: inputs.target == 'mpv'
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: ${{ inputs.variant == 'd3d11-next' && 'lampaua-libmpv-own-x64-d3d11-next' || inputs.variant == 'd3d11' && 'lampaua-libmpv-own-x64-d3d11' || 'lampaua-libmpv-own-x64' }}
+          name: ${{ inputs.variant == 'd3d11-refresh' && 'lampaua-libmpv-own-x64-d3d11-refresh' || inputs.variant == 'd3d11-next' && 'lampaua-libmpv-own-x64-d3d11-next' || inputs.variant == 'd3d11' && 'lampaua-libmpv-own-x64-d3d11' || 'lampaua-libmpv-own-x64' }}
           compression-level: 0
           retention-days: 30
           path: ${{ env.MPV_OUTPUT }}/
@@ -89,7 +89,7 @@ jobs:
         if: failure() && inputs.target == 'mpv' && hashFiles(format('{0}/build/mpv-dev-x86_64-*/libmpv-2.dll', env.MPV_WORK)) != ''
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: ${{ inputs.variant == 'd3d11-next' && 'lampaua-libmpv-unpackaged-x64-d3d11-next' || inputs.variant == 'd3d11' && 'lampaua-libmpv-unpackaged-x64-d3d11' || 'lampaua-libmpv-unpackaged-x64' }}
+          name: ${{ inputs.variant == 'd3d11-refresh' && 'lampaua-libmpv-unpackaged-x64-d3d11-refresh' || inputs.variant == 'd3d11-next' && 'lampaua-libmpv-unpackaged-x64-d3d11-next' || inputs.variant == 'd3d11' && 'lampaua-libmpv-unpackaged-x64-d3d11' || 'lampaua-libmpv-unpackaged-x64' }}
           compression-level: 0
           retention-days: 14
           include-hidden-files: true
@@ -106,7 +106,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: ${{ inputs.variant == 'd3d11-next' && 'lampaua-libmpv-d3d11-next-build-logs' || inputs.variant == 'd3d11' && 'lampaua-libmpv-d3d11-build-logs' || 'lampaua-libmpv-build-logs' }}
+          name: ${{ inputs.variant == 'd3d11-refresh' && 'lampaua-libmpv-d3d11-refresh-build-logs' || inputs.variant == 'd3d11-next' && 'lampaua-libmpv-d3d11-next-build-logs' || inputs.variant == 'd3d11' && 'lampaua-libmpv-d3d11-build-logs' || 'lampaua-libmpv-build-logs' }}
           retention-days: 14
           path: |
             ${{ env.MPV_WORK }}/build/**/*.log

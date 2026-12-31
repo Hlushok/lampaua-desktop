@@ -6,7 +6,12 @@ const YAML = require("yaml");
 function verify(workflow) {
   assert.deepEqual(Object.keys(workflow.on), ["workflow_dispatch"]);
   const inputs = workflow.on.workflow_dispatch.inputs;
-  assert.deepEqual(inputs.variant.options, ["baseline", "d3d11", "d3d11-next"]);
+  assert.deepEqual(inputs.variant.options, [
+    "baseline",
+    "d3d11",
+    "d3d11-next",
+    "d3d11-refresh",
+  ]);
   assert.equal(inputs.variant.default, "baseline");
   assert.deepEqual(workflow.permissions, { contents: "read" });
   const job = workflow.jobs.build;
@@ -56,10 +61,7 @@ function verify(workflow) {
   const preflight = job.steps.find((step) =>
     step.run?.includes("preflight_environment.py"),
   );
-  assert.equal(
-    preflight.if,
-    "inputs.variant == 'd3d11' || inputs.variant == 'd3d11-next'",
-  );
+  assert.equal(preflight.if, "inputs.variant != 'baseline'");
   assert.match(preflight.run, /--config "\$MPV_CONFIG"/);
   const checks = job.steps.findIndex((step) =>
     step.run?.includes("unittest discover"),
@@ -139,7 +141,7 @@ function verify(workflow) {
 }
 
 function variantExpression(baseline, accepted, next) {
-  return `\${{ inputs.variant == 'd3d11-next' && '${next}' || inputs.variant == 'd3d11' && '${accepted}' || '${baseline}' }}`;
+  return `\${{ inputs.variant == 'd3d11-refresh' && '${next.replace("d3d11-next", "d3d11-refresh")}' || inputs.variant == 'd3d11-next' && '${next}' || inputs.variant == 'd3d11' && '${accepted}' || '${baseline}' }}`;
 }
 
 const root = path.resolve(__dirname, "..");

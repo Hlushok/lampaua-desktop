@@ -174,6 +174,25 @@ class PackageBuildTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "Missing effective"):
             package_build.package(self.work, self.root, "d3d11")
 
+    def test_refreshed_candidate_has_separate_configuration_and_outputs(self):
+        self.candidate_fixture()
+        accepted = self.root / "build/libmpv-source-build.d3d11.json"
+        before = accepted.read_bytes()
+        config = json.loads(before)
+        config.update(nativeD3d11=True, sourcePatches={"mpv": []})
+        (self.root / "build/libmpv-source-build.d3d11-refresh.json").write_text(json.dumps(config))
+        destination = self.root / "dist/libmpv-own-d3d11-refresh"
+        destination.mkdir()
+        effective = json.loads((self.sources / "mpv-effective.json").read_text())
+        effective.update(nativeD3d11=True, patches=[])
+        (self.sources / "mpv-effective.json").write_text(json.dumps(effective))
+        manifest = self.package_fixture(self.root, variant="d3d11-refresh", effective=effective)
+        self.assertTrue(manifest["nativeD3d11"])
+        self.assertEqual(manifest["patches"], [])
+        self.assertTrue((destination / "candidate-sdk.json").is_file())
+        self.assertEqual(accepted.read_bytes(), before)
+        self.assertFalse(list((self.root / "dist/libmpv-own-d3d11").iterdir()))
+
     def test_candidate_rejects_missing_or_changed_base_source_archive(self):
         self.candidate_fixture()
         archive = self.sources / "mpv.tar.gz"

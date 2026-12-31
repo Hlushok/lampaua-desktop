@@ -1,0 +1,18 @@
+{
+  "recipesRepository": "https://github.com/shinchiro/mpv-winbuild-cmake.git",
+  "recipesCommit": "75033c1e5b207aee88d0c44a5839331ba64dfb5d",
+  "mpvCommit": "26d96d4092fd89037b14eb8cf6d873bda23e0a05",
+  "ffmpegCommit": "76128e4db03178ad74f1283062d0c6c6923a22fc",
+  "container": "ghcr.io/shinchiro/archlinux@sha256:2fdec48a1fc020670c7d00d746c7778c998144e7c1fde3551b52f2a90f89026e",
+  "rustToolchain": "nightly-2026-12-29",
+  "target": "x86_64-w64-mingw32",
+  "cpu": "x86-64",
+  "sourceLock": "libmpv-source-lock.d3d11-refresh.json",
+  "windowsMetadataCommit": "642aca37075f2091a0950b4ea79f35a7ead43460",
+  "sourceVersionSuffix": "-lampaua-d3d11",
+  "nativeD3d11": true,
+  "sourcePatches": {
+    "mpv": []
+  },
+  "recipeFfmpegOpenGLRemoved": true
+}

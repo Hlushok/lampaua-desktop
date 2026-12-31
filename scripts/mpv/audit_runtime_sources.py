@@ -123,7 +123,7 @@ if __name__ == "__main__":
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New directory for original notices and inventory")
-    parser.add_argument("--variant", choices=("baseline", "d3d11", "d3d11-next"), default="baseline")
+    parser.add_argument("--variant", choices=("baseline", "d3d11", "d3d11-next", "d3d11-refresh"), default="baseline")
     args = parser.parse_args()
     result = audit(args.sources, args.manifest, args.root, args.output, args.variant)
     print(json.dumps({key: value for key, value in result.items() if key != "components"}, indent=2))
