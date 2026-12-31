@@ -7,7 +7,19 @@ const {
 
 function fixture(variant) {
   const config = require(`../build/libmpv-source-build.${variant}.json`);
-  const receipt = require(`../build/libmpv-${variant}-test.json`);
+  // The refresh has not been accepted yet. Use synthetic values for this pure
+  // provenance contract; never create a production receipt from a test fixture.
+  const receipt =
+    variant === "d3d11-refresh"
+      ? {
+          sdkSha256: "1".repeat(64),
+          dllSha256: "2".repeat(64),
+          repositoryCommit: "3".repeat(40),
+          sourceSha256: "4".repeat(64),
+          effectiveTreeSha256: "5".repeat(64),
+          clientApiVersion: 131078,
+        }
+      : require(`../build/libmpv-${variant}-test.json`);
   const lock = require(`../build/${config.sourceLock}`);
   const runtime = {
     sourceVariant: variant,
@@ -39,7 +51,7 @@ function fixture(variant) {
 test("production MPV inputs match their exact audited receipt", () => {
   assert.equal(verifyReleaseInputs().repository, "Hlushok/lampaua-desktop");
 });
-for (const variant of ["d3d11", "d3d11-next"]) {
+for (const variant of ["d3d11", "d3d11-next", "d3d11-refresh"]) {
   test(`accepts exact ${variant} provenance without rewriting historical pins`, () => {
     const f = fixture(variant);
     verifyProvenance(f.runtime, f.inventory, f.receipt, f.config, f.lock);

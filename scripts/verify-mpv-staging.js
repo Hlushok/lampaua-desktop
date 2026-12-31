@@ -3,7 +3,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const root = path.resolve(__dirname, "..");
-const d3d11Next = process.argv.includes("--d3d11-next");
+const d3d11Refresh = process.argv.includes("--d3d11-refresh");
+const d3d11Next = process.argv.includes("--d3d11-next") || d3d11Refresh;
+if (
+  ["--d3d11", "--d3d11-next", "--d3d11-refresh"].filter((flag) =>
+    process.argv.includes(flag),
+  ).length > 1
+)
+  throw new Error("Select one D3D11 candidate variant");
 assert.equal(
   d3d11Next && process.argv.includes("--d3d11"),
   false,
@@ -15,7 +22,7 @@ assert.equal(d3d11 && release, false, "D3D11 candidate cannot be a release");
 const descriptor = path.join(
   root,
   d3d11Next
-    ? ".cache/mpv-desktop-d3d11-next-test/stage-latest.json"
+    ? `.cache/mpv-desktop-${d3d11Refresh ? "d3d11-refresh" : "d3d11-next"}-test/stage-latest.json`
     : d3d11
       ? ".cache/mpv-desktop-d3d11-test/stage-latest.json"
       : ".cache/mpv-desktop-test/stage-latest.json",
@@ -31,7 +38,10 @@ assert.equal(pkg.lampauaMpvD3d11NextTest === true, d3d11Next);
 const productionMpv = require("../build/libmpv-runtime.json");
 assert.equal(
   pkg.lampauaMpvD3d11 === true,
-  release && ["d3d11", "d3d11-next"].includes(productionMpv.sourceVariant),
+  release &&
+    ["d3d11", "d3d11-next", "d3d11-refresh"].includes(
+      productionMpv.sourceVariant,
+    ),
 );
 assert.equal(pkg.main, release ? "src/main.js" : "src/mpv-test-main.js");
 assert.equal(
@@ -85,11 +95,16 @@ if (release) {
 if (d3d11) {
   const accepted = require(
     d3d11Next
-      ? "../build/libmpv-d3d11-next-test.json"
+      ? d3d11Refresh
+        ? "../build/libmpv-d3d11-refresh-test.json"
+        : "../build/libmpv-d3d11-next-test.json"
       : "../build/libmpv-d3d11-test.json",
   );
   if (d3d11Next) {
-    assert.equal(manifest.candidateVariant, "d3d11-next");
+    assert.equal(
+      manifest.candidateVariant,
+      d3d11Refresh ? "d3d11-refresh" : "d3d11-next",
+    );
     assert.equal(manifest.mpvSource.nativeD3d11, true);
     assert.deepEqual(manifest.mpvSource.patches, []);
     assert.equal(

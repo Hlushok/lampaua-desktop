@@ -29,7 +29,13 @@ async function main() {
   const packageStart = builder.indexOf("  const pkg = {");
   const packageEnd = builder.indexOf("  for (const key of [", packageStart);
   assert.ok(packageStart >= 0 && packageEnd > packageStart);
-  for (const sourceVariant of ["d3d11", "d3d11-next", "baseline", undefined]) {
+  for (const sourceVariant of [
+    "d3d11",
+    "d3d11-next",
+    "d3d11-refresh",
+    "baseline",
+    undefined,
+  ]) {
     for (const release of [false, true]) {
       const pkg = vm.runInNewContext(
         `${builder.slice(packageStart, packageEnd)}\npkg`,
@@ -47,7 +53,8 @@ async function main() {
       );
       assert.equal(
         pkg.lampauaMpvD3d11 === true,
-        release && ["d3d11", "d3d11-next"].includes(sourceVariant),
+        release &&
+          ["d3d11", "d3d11-next", "d3d11-refresh"].includes(sourceVariant),
         `Production D3D11 flag: ${sourceVariant}, release=${release}`,
       );
       assert.equal(pkg.lampauaMpvD3d11Test, undefined);
@@ -94,6 +101,7 @@ async function main() {
               env: { APPDATA: appData },
             },
             d3d11Next,
+            d3d11Refresh: false,
             reuseTestProfile,
             runId,
             output,

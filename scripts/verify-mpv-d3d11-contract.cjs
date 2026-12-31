@@ -48,6 +48,15 @@ async function main() {
       [["--candidate-sdk", "unused"], /requires --d3d11/],
       [["--release", "--d3d11-next", "--candidate-sdk", "unused"], /forbidden/],
       [
+        ["--release", "--d3d11-refresh", "--candidate-sdk", "unused"],
+        /forbidden/,
+      ],
+      [["--d3d11-refresh"], /requires --candidate-sdk/],
+      [
+        ["--d3d11-next", "--d3d11-refresh", "--candidate-sdk", "unused"],
+        /Select one D3D11 candidate/,
+      ],
+      [
         ["--d3d11-next", "--candidate-sdk", "--stage-only"],
         /requires --candidate-sdk/,
       ],

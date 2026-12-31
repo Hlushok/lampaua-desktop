@@ -42,7 +42,14 @@ async function readDebugTargets(url, timeoutMs) {
 }
 const startupTimeoutMs = startupTimeout(process.argv);
 const qualityOnly = process.argv.includes("--quality-only");
-const d3d11Next = process.argv.includes("--d3d11-next");
+const d3d11Refresh = process.argv.includes("--d3d11-refresh");
+const d3d11Next = process.argv.includes("--d3d11-next") || d3d11Refresh;
+if (
+  ["--d3d11", "--d3d11-next", "--d3d11-refresh"].filter((flag) =>
+    process.argv.includes(flag),
+  ).length > 1
+)
+  throw new Error("Select one D3D11 candidate variant");
 assert.equal(
   d3d11Next && process.argv.includes("--d3d11"),
   false,
@@ -87,7 +94,7 @@ const runId = `run-${Date.now()}`;
 const output = path.join(
   root,
   d3d11Next
-    ? ".cache/mpv-desktop-d3d11-next-test/evidence"
+    ? `.cache/mpv-desktop-${d3d11Refresh ? "d3d11-refresh" : "d3d11-next"}-test/evidence`
     : d3d11
       ? ".cache/mpv-desktop-d3d11-test/evidence"
       : ".cache/mpv-desktop-test/evidence",
@@ -1138,7 +1145,7 @@ async function main() {
             ? path.join(output, "profile")
             : path.join(
                 process.env.APPDATA,
-                `LampaUaDesktopMpv${d3d11Next ? "D3d11Next" : "D3d11"}Test${reuseTestProfile ? "" : `-${runId}`}`,
+                `LampaUaDesktopMpv${d3d11Refresh ? "D3d11Refresh" : d3d11Next ? "D3d11Next" : "D3d11"}Test${reuseTestProfile ? "" : `-${runId}`}`,
               ),
           "logs/mpv-test.jsonl",
         ),
