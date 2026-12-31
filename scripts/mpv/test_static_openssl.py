@@ -41,6 +41,26 @@ class StaticOpenSSLTests(unittest.TestCase):
                 patch(self.source)
             self.assertEqual(self.file.read_text(), text)
 
+    def test_curl_schannel_mockup_lookup_remains_untouched(self):
+        mockup = ('if(CURL_USE_SCHANNEL)\n  set(USE_SCHANNEL_MOCKUP ON)\n'
+                  '  include_directories(SYSTEM "${SCHANNEL_MOCKUP_INCLUDE_DIR}")\n'
+                  '  find_package(OpenSSL 3.0.0 REQUIRED)\nendif()\n')
+        self.file.write_text(mockup + 'if(CURL_USE_OPENSSL)\n  find_package(OpenSSL REQUIRED)\nendif()\n')
+        patch(self.source)
+        updated = self.file.read_text()
+        self.assertTrue(updated.startswith(mockup))
+        self.assertIn('find_package(OpenSSL REQUIRED)\n  include(', updated)
+        self.assertEqual(updated.count('static-openssl.cmake'), 1)
+        patch(self.source)
+        self.assertEqual(self.file.read_text(), updated)
+
+    def test_unrecognized_second_lookup_is_rejected(self):
+        original = 'find_package(OpenSSL 3.0.0 REQUIRED)\nif(CURL_USE_OPENSSL)\n  find_package(OpenSSL REQUIRED)\nendif()\n'
+        self.file.write_text(original)
+        with self.assertRaises(ValueError):
+            patch(self.source)
+        self.assertEqual(self.file.read_text(), original)
+
     def test_malformed_existing_hook_is_rejected_without_writing(self):
         lookup = "find_package(OpenSSL REQUIRED)\n"
         marker = 'include("$ENV{LAMPAUA_MPV_SCRIPTS}/static-openssl.cmake")\n'
