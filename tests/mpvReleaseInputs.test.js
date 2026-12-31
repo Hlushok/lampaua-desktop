@@ -17,7 +17,7 @@ function fixture(variant) {
           repositoryCommit: "3".repeat(40),
           sourceSha256: "4".repeat(64),
           effectiveTreeSha256: "5".repeat(64),
-          clientApiVersion: 131078,
+          clientApiVersion: 131080,
         }
       : require(`../build/libmpv-${variant}-test.json`);
   const lock = require(`../build/${config.sourceLock}`);
@@ -57,6 +57,12 @@ for (const variant of ["d3d11", "d3d11-next", "d3d11-refresh"]) {
     verifyProvenance(f.runtime, f.inventory, f.receipt, f.config, f.lock);
   });
   for (const [name, mutate] of [
+    [
+      "wrong client API",
+      (f) => {
+        f.runtime.clientApiVersion++;
+      },
+    ],
     [
       "wrong DLL",
       (f) => {

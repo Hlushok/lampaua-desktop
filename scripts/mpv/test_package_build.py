@@ -96,7 +96,7 @@ class PackageBuildTests(unittest.TestCase):
         self.assertTrue((destination / "lampaua-libmpv-x64-sources.tar.gz").is_file())
         if variant != "baseline":
             candidate = json.loads((destination / "candidate-sdk.json").read_text())
-            self.assertEqual(candidate["clientApiVersion"], (2 << 16) | 6)
+            self.assertEqual(candidate["clientApiVersion"], manifest["configuration"].get("clientApiVersion", (2 << 16) | 6))
             self.assertEqual(candidate["sdkSha256"], package_build.digest(destination / candidate["sdkFile"]))
             self.assertEqual(candidate["sourceSha256"], package_build.digest(destination / candidate["sourceFile"]))
             for key in ("dllSha256", "baseRevision", "patches", "effectiveTreeSha256", "repositoryCommit"):
@@ -175,11 +175,11 @@ class PackageBuildTests(unittest.TestCase):
             package_build.package(self.work, self.root, "d3d11")
 
     def test_refreshed_candidate_has_separate_configuration_and_outputs(self):
-        self.candidate_fixture()
+        self.candidate_fixture(api_minor=8)
         accepted = self.root / "build/libmpv-source-build.d3d11.json"
         before = accepted.read_bytes()
         config = json.loads(before)
-        config.update(nativeD3d11=True, sourcePatches={"mpv": []})
+        config.update(nativeD3d11=True, clientApiVersion=131080, sourcePatches={"mpv": []})
         (self.root / "build/libmpv-source-build.d3d11-refresh.json").write_text(json.dumps(config))
         destination = self.root / "dist/libmpv-own-d3d11-refresh"
         destination.mkdir()
@@ -187,6 +187,7 @@ class PackageBuildTests(unittest.TestCase):
         effective.update(nativeD3d11=True, patches=[])
         (self.sources / "mpv-effective.json").write_text(json.dumps(effective))
         manifest = self.package_fixture(self.root, variant="d3d11-refresh", effective=effective)
+        self.assertEqual(manifest["clientApiVersion"], 131080)
         self.assertTrue(manifest["nativeD3d11"])
         self.assertEqual(manifest["patches"], [])
         self.assertTrue((destination / "candidate-sdk.json").is_file())

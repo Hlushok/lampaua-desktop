@@ -16,7 +16,7 @@ function verifyProvenance(runtime, inventory, receipt, config, lock) {
     clientApiVersion: "clientApiVersion",
   }))
     assert.equal(runtime[field], receipt[accepted], field);
-  assert.equal(runtime.clientApiVersion, 131078);
+  assert.equal(runtime.clientApiVersion, config.clientApiVersion ?? 131078);
   for (const field of ["mpvCommit", "ffmpegCommit", "cpu"])
     assert.equal(runtime[field], config[field], field);
   assert.equal(runtime.cpu, "x86-64");

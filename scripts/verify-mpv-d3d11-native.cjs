@@ -48,8 +48,8 @@ function verifyPackage(sdk, artifacts, commit, variant = "d3d11") {
   );
   assert.equal(
     candidate.clientApiVersion,
-    apiVersion,
-    "Candidate requires client API 2.6",
+    config.clientApiVersion ?? apiVersion,
+    "Candidate requires its pinned client API",
   );
   assert.equal(candidate.repositoryCommit, commit);
   assert.equal(candidate.baseRevision, config.mpvCommit);
@@ -230,7 +230,10 @@ async function child() {
         });
       } else {
         const result = await native.probeD3d11Context();
-        assert.equal(result.apiVersion, apiVersion);
+        assert.equal(
+          result.apiVersion,
+          Number(option("--client-api-version", apiVersion)),
+        );
         assert.equal(result.backend, "d3d11");
         assert.equal(result.hardware, true);
         assert.match(result.adapterLuid, /^[a-f0-9]+:[a-f0-9]+$/);
@@ -281,13 +284,14 @@ async function main() {
     "Select --context-only or --player-tests",
   );
   const sdk = path.resolve(option("--sdk"));
+  let expectedApi = apiVersion;
   if (!process.argv.includes("--expect-api-rejection"))
-    verifyPackage(
+    expectedApi = verifyPackage(
       sdk,
       path.resolve(option("--artifact", path.join(sdk, "../artifacts"))),
       option("--build-commit"),
       option("--variant", "d3d11"),
-    );
+    ).clientApiVersion;
   const electron = path.resolve(
     option("--electron", "node_modules/electron/dist/electron.exe"),
   );
@@ -295,6 +299,8 @@ async function main() {
     "--expose-gc",
     __filename,
     "--child",
+    "--client-api-version",
+    String(expectedApi),
     "--addon",
     path.resolve(option("--addon")),
     ...[

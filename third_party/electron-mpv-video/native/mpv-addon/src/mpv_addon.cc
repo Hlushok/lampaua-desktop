@@ -474,9 +474,9 @@ class MpvPlayer : public Napi::ObjectWrap<MpvPlayer> {
         return D3d11Reject(env, "Invalid preview start or dimensions");
       preview_start = seconds;
     }
-    if (api != MPV_MAKE_VERSION(2, 6)) {
+    if (api != MPV_CLIENT_API_VERSION) {
       auto promise = Napi::Promise::Deferred::New(env);
-      auto error = Napi::Error::New(env, "MPV D3D11 requires runtime API 2.6");
+      auto error = Napi::Error::New(env, "MPV D3D11 runtime API must match the build headers");
       error.Set("code", "MPV_D3D11_API");
       error.Set("apiVersion", static_cast<double>(api));
       promise.Reject(error.Value());

@@ -47,7 +47,7 @@ mpv_render_context* D3d11PlayerState::context() const { return resources_->conte
 void D3d11PlayerState::initialize(int width, int height, void (*wakeup)(void*), void (*update)(void*),
                                 void* data, std::shared_ptr<void> callbacks, std::optional<double> preview_start) {
   auto& r = *resources_;
-  if (mpv_client_api_version() != MPV_MAKE_VERSION(2, 6)) { error_ = "MPV D3D11 requires runtime API 2.6"; return; }
+  if (mpv_client_api_version() != MPV_CLIENT_API_VERSION) { error_ = "MPV D3D11 runtime API must match the build headers"; return; }
 #if MPV_CLIENT_API_VERSION >= MPV_MAKE_VERSION(2, 6)
   if (!r.pool.initialize(width, height)) { error_ = r.pool.error(); return; }
   r.width = width;

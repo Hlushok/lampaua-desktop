@@ -9,7 +9,7 @@ import tarfile
 
 from package_build import validate_sources, variant_paths
 from preflight_sources import load_lock, verify
-from apply_source_patches import load_config, verify_patches, within
+from apply_source_patches import load_config, verify_patches, within, pinned_client_api
 from capture_source import digest
 
 
@@ -41,8 +41,8 @@ def collect_notices(archive, component, output):
 def verify_candidate_inputs(sources, manifest, config_path, variant="d3d11"):
     config = load_config(config_path)
     effective = verify_patches(sources, config)
-    if manifest.get("clientApiVersion") != ((2 << 16) | 6):
-        raise ValueError("Candidate source manifest requires client API 2.6")
+    if manifest.get("clientApiVersion") != pinned_client_api(config):
+        raise ValueError("Candidate source manifest differs from pinned client API")
     provenance = {key: effective[key] for key in ("baseRevision", "patches", "effectiveTreeSha256")}
     if config.get("nativeD3d11"):
         provenance["nativeD3d11"] = effective["nativeD3d11"]

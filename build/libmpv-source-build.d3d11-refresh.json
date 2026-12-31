@@ -11,6 +11,7 @@
   "windowsMetadataCommit": "642aca37075f2091a0950b4ea79f35a7ead43460",
   "sourceVersionSuffix": "-lampaua-d3d11",
   "nativeD3d11": true,
+  "clientApiVersion": 131080,
   "sourcePatches": {
     "mpv": []
   },

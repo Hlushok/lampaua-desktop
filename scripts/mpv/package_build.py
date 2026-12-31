@@ -9,7 +9,7 @@ import subprocess
 import tarfile
 
 from capture_source import digest
-from apply_source_patches import load_config, verify_patches, within
+from apply_source_patches import load_config, verify_patches, within, pinned_client_api
 
 
 def variant_paths(root, variant):
@@ -93,9 +93,9 @@ def package(work, root, variant="baseline"):
         client = sdk / "include/mpv/client.h"
         api = re.search(r"(?m)^#define\s+MPV_CLIENT_API_VERSION\s+MPV_MAKE_VERSION\(\s*(\d+)\s*,\s*(\d+)\s*\)",
                         client.read_text(encoding="utf-8") if client.is_file() else "")
-        if not api or tuple(map(int, api.groups())) != (2, 6):
-            raise ValueError("Candidate SDK requires the pinned client API 2.6")
-        api_version = (2 << 16) | 6
+        api_version = pinned_client_api(config)
+        if not api or (int(api[1]) << 16) | int(api[2]) != api_version:
+            raise ValueError(f"Candidate SDK requires pinned client API {api_version >> 16}.{api_version & 65535}")
     dll = sdk / "libmpv-2.dll"
     prefix = work / "build/install/bin/cross-objdump"
     pe = subprocess.check_output([str(prefix), "-p", str(dll)], text=True)
