@@ -12,6 +12,7 @@
   "sourceVersionSuffix": "-lampaua-d3d11",
   "nativeD3d11": true,
   "clientApiVersion": 131080,
+  "libdvdnavUpstreamedPatch": "0de3c620cf43ab6a0c5b9c6d89b1ade545afae42",
   "sourcePatches": {
     "mpv": []
   },

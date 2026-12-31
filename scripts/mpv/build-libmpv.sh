@@ -96,7 +96,7 @@ if [ "$phase" != compile ]; then
   patch_args+=(--prepare-patches)
 fi
 python3 "$LAMPAUA_MPV_SCRIPTS/preflight_sources.py" --sources "$LAMPAUA_MPV_SOURCES" \
-  --lock "$root/build/${pins[4]}" --config "$config" "${patch_args[@]}"
+  --lock "$root/build/${pins[4]}" --config "$config" --recipes "$work/recipes" "${patch_args[@]}"
 if [ "$phase" = inputs ]; then
   exit 0
 fi

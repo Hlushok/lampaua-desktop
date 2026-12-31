@@ -87,6 +87,11 @@ def prepare(recipes, scripts, config, lock):
     for name in ("mpv", "ffmpeg"):
         if lock[name]["revision"] != config[name + "Commit"]:
             raise ValueError(f"Conflicting {name} pin")
+    if config.get("libdvdnavUpstreamedPatch"):
+        if config["libdvdnavUpstreamedPatch"] != "0de3c620cf43ab6a0c5b9c6d89b1ade545afae42":
+            raise ValueError("Unexpected upstream libdvdnav patch")
+        replace_once(recipes / "packages/libdvdnav.cmake",
+                     '    PATCH_COMMAND ${EXEC} git am --3way ${CMAKE_CURRENT_SOURCE_DIR}/libdvdnav-*.patch\n', "")
     for folder in ("toolchain", "packages"):
         replace_once(recipes / folder / "CMakeLists.txt", '    set(SOURCE_LOCATION "")',
                      '    lampaua_capture_source(${package})\n    set(SOURCE_LOCATION "")')
