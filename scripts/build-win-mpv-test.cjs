@@ -303,6 +303,7 @@ async function main() {
     lampauaMpvTest: !release,
     ...(d3d11 ? { lampauaMpvD3d11Test: true } : {}),
     ...(d3d11Next ? { lampauaMpvD3d11NextTest: true } : {}),
+    ...(d3d11Refresh ? { lampauaMpvD3d11RefreshTest: true } : {}),
     ...(release &&
     ["d3d11", "d3d11-next", "d3d11-refresh"].includes(mpvRuntime.sourceVariant)
       ? { lampauaMpvD3d11: true }

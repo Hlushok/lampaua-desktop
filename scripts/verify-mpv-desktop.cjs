@@ -77,6 +77,7 @@ if (reuseTestProfile || d3d11Next) {
     "Persistent profile requires the isolated D3D11 test package",
   );
   const pkg = JSON.parse(fs.readFileSync(packageFile, "utf8"));
+  assert.equal(pkg.lampauaMpvD3d11RefreshTest === true, d3d11Refresh);
   if (d3d11Next)
     assert.equal(
       pkg.lampauaMpvD3d11NextTest,

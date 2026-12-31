@@ -35,6 +35,7 @@ const { stage } = JSON.parse(fs.readFileSync(descriptor));
 const pkg = JSON.parse(fs.readFileSync(path.join(stage, "package.json")));
 assert.equal(pkg.lampauaMpvD3d11Test === true, d3d11);
 assert.equal(pkg.lampauaMpvD3d11NextTest === true, d3d11Next);
+assert.equal(pkg.lampauaMpvD3d11RefreshTest === true, d3d11Refresh);
 const productionMpv = require("../build/libmpv-runtime.json");
 assert.equal(
   pkg.lampauaMpvD3d11 === true,

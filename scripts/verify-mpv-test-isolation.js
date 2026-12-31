@@ -48,6 +48,7 @@ async function main() {
           release,
           d3d11: false,
           d3d11Next: false,
+          d3d11Refresh: false,
           mpvRuntime: { sourceVariant },
         },
       );
@@ -256,6 +257,30 @@ async function main() {
     ["sessionData", path.join("D:/AppData", "LampaUaDesktopMpvD3d11NextTest")],
   ]);
   assert.equal(nextMode.isMpvD3d11Enabled(), true);
+  const refreshPaths = [];
+  const refreshMode = load(
+    "src/modules/mpv/testMode.js",
+    {
+      "../../../package.json": {
+        lampauaMpvTest: true,
+        lampauaMpvD3d11Test: true,
+        lampauaMpvD3d11NextTest: true,
+        lampauaMpvD3d11RefreshTest: true,
+      },
+    },
+    { process: { platform: "win32", arch: "x64", argv: [] } },
+  );
+  refreshMode.bootstrapMpvTest({
+    ...app,
+    setPath: (key, value) => refreshPaths.push([key, value]),
+  });
+  assert.deepEqual(refreshPaths, [
+    ["userData", path.join("D:/AppData", "LampaUaDesktopMpvD3d11RefreshTest")],
+    [
+      "sessionData",
+      path.join("D:/AppData", "LampaUaDesktopMpvD3d11RefreshTest"),
+    ],
+  ]);
   for (const [arch, d3d11Flag] of [
     ["arm64", true],
     ["x64", false],
