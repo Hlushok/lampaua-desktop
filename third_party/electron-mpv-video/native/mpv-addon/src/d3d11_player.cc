@@ -62,7 +62,12 @@ void D3d11PlayerState::initialize(int width, int height, void (*wakeup)(void*), 
       {"msg-level", "all=warn"}, {"input-default-bindings", "no"}, {"audio-display", "no"},
       {"sid", "no"}, {"pause", "yes"}, {"keep-open", "yes"}, {"hwdec", "auto-safe"},
       {"vo", "libmpv"}, {"target-colorspace-hint", "no"}, {"target-prim", "bt.709"},
-      {"target-trc", "srgb"}, {"profile", "fast"}}) {
+      {"target-trc", "srgb"}, {"profile", "fast"},
+      // The refreshed GPU shader path corrupts exact/near-black output when
+      // fast disables dithering (cyan bars and blue shadow pixels). Restore
+      // normal output quantization for our 8-bit BGRA surface, after applying
+      // the profile, while retaining its inexpensive scaling/decoding path.
+      {"dither", "fruit"}, {"dither-depth", "8"}}) {
     int status = mpv_set_option_string(r.handle, item.first, item.second);
     if (status < 0) { error_ = std::string(item.first) + ": " + mpv_error_string(status); return; }
   }
