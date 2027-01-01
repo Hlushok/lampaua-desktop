@@ -161,7 +161,14 @@ def expected_identity(config, base, patches):
     return identity
 
 
-def verify_native_d3d11(source):
+def pinned_client_api(config):
+    api = config.get("clientApiVersion", (2 << 16) | 6)
+    if type(api) is not int or api not in ((2 << 16) | 6, (2 << 16) | 8):
+        raise ValueError("Unsupported pinned client API")
+    return api
+
+
+def verify_native_d3d11(source, config=None):
     required = {
         "include/mpv/render_d3d11.h": ("mpv_d3d11_init_params", "mpv_d3d11_fbo"),
         "video/out/d3d11/libmpv_d3d11.c": ("libmpv_gpu_context_d3d11",),
@@ -172,8 +179,10 @@ def verify_native_d3d11(source):
             raise ValueError(f"Missing upstream D3D11 implementation: {name}")
     client = source / "include/mpv/client.h"
     text = client.read_text(encoding="utf-8") if client.is_file() else ""
-    if not re.search(r"(?m)^#define\s+MPV_CLIENT_API_VERSION\s+MPV_MAKE_VERSION\(\s*2\s*,\s*6\s*\)", text):
-        raise ValueError("Native D3D11 requires client API 2.6")
+    api = re.search(r"(?m)^#define\s+MPV_CLIENT_API_VERSION\s+MPV_MAKE_VERSION\(\s*(\d+)\s*,\s*(\d+)\s*\)", text)
+    expected = pinned_client_api(config or {})
+    if not api or (int(api[1]) << 16) | int(api[2]) != expected:
+        raise ValueError(f"Native D3D11 requires pinned client API {expected >> 16}.{expected & 65535}")
 
 
 def verify_patches(receipts, config):
@@ -196,7 +205,7 @@ def verify_patches(receipts, config):
 
 def apply_tree(source, component, config, receipts, patches):
     if config.get("nativeD3d11"):
-        verify_native_d3d11(source)
+        verify_native_d3d11(source, config)
     for patch in patches:
         path = within(Path(config["_patchRoot"]), patch["file"])
         git(source, "apply", "--check", str(path))

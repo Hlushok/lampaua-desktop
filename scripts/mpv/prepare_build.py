@@ -87,6 +87,11 @@ def prepare(recipes, scripts, config, lock):
     for name in ("mpv", "ffmpeg"):
         if lock[name]["revision"] != config[name + "Commit"]:
             raise ValueError(f"Conflicting {name} pin")
+    if config.get("libdvdnavUpstreamedPatch"):
+        if config["libdvdnavUpstreamedPatch"] != "0de3c620cf43ab6a0c5b9c6d89b1ade545afae42":
+            raise ValueError("Unexpected upstream libdvdnav patch")
+        replace_once(recipes / "packages/libdvdnav.cmake",
+                     '    PATCH_COMMAND ${EXEC} git am --3way ${CMAKE_CURRENT_SOURCE_DIR}/libdvdnav-*.patch\n', "")
     for folder in ("toolchain", "packages"):
         replace_once(recipes / folder / "CMakeLists.txt", '    set(SOURCE_LOCATION "")',
                      '    lampaua_capture_source(${package})\n    set(SOURCE_LOCATION "")')
@@ -97,7 +102,12 @@ def prepare(recipes, scripts, config, lock):
                      f'    {source_patch_command(name, config)}\n    CONFIGURE_COMMAND')
     if config.get("sourcePatches"):
         enable_d3d11_recipe(recipes / "packages/mpv.cmake")
-    if config.get("nativeD3d11"):
+    if config.get("recipeFfmpegOpenGLRemoved"):
+        # The refreshed donor already removed this obsolete configure option.
+        # Keep historical recipes and their strict one-replacement check intact.
+        if "--enable-opengl" in (recipes / "packages/ffmpeg.cmake").read_text(encoding="utf-8"):
+            raise ValueError("Refreshed FFmpeg recipe still enables removed OpenGL device")
+    elif config.get("nativeD3d11"):
         update_native_ffmpeg_recipe(recipes / "packages/ffmpeg.cmake")
     # Do not perform an unrelated floating release lookup while configuring.
     replace_once(recipes / "packages" / "CMakeLists.txt", "    mpv-release\n", "")

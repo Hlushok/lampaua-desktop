@@ -213,6 +213,21 @@ class SourcePatchTests(unittest.TestCase):
             self.apply(config=config)
         self.assertEqual((self.source / "code.c").read_text(), "int before;\n")
 
+    def test_native_refresh_requires_exact_pinned_api_28(self):
+        from apply_source_patches import verify_native_d3d11, pinned_client_api
+        config = self.native_config()
+        config["clientApiVersion"] = 131080
+        client = self.source / "include/mpv/client.h"
+        with self.assertRaises(ValueError):
+            verify_native_d3d11(self.source, config)
+        client.write_text("#define MPV_CLIENT_API_VERSION MPV_MAKE_VERSION(2, 8)\n")
+        verify_native_d3d11(self.source, config)
+        with self.assertRaises(ValueError):
+            verify_native_d3d11(self.source, {})
+        for api in (131079, "131080", True):
+            with self.subTest(api=api), self.assertRaises(ValueError):
+                pinned_client_api({"clientApiVersion": api})
+
     def test_native_mode_requires_render_header_backend_and_api_26(self):
         for name, value in (("include/mpv/render_d3d11.h", ""),
                             ("video/out/d3d11/libmpv_d3d11.c", ""),

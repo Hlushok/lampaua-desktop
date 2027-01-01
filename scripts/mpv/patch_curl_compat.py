@@ -10,14 +10,19 @@ def patched_texts(source):
     cmake = source / "CMakeLists.txt"
     original = code.read_text(encoding="utf-8")
     text = cmake.read_text(encoding="utf-8")
-    old = "#if OPENSSL_VERSION_NUMBER < 0x40100000L\nstatic size_t ASN1_STRING_get_length"
-    new = "#ifndef LAMPAUA_HAVE_ASN1_STRING_GET_LENGTH\nstatic size_t ASN1_STRING_get_length"
-    if original.count(old) == 1 and new not in original:
-        updated = original.replace(old, new)
-    elif original.count(new) == 1 and old not in original:
-        updated = original
-    else:
+    guards = (
+        ("#if OPENSSL_VERSION_NUMBER < 0x40100000L\nstatic size_t ASN1_STRING_get_length",
+         "#ifndef LAMPAUA_HAVE_ASN1_STRING_GET_LENGTH\nstatic size_t ASN1_STRING_get_length"),
+        ("#if OPENSSL_VERSION_NUMBER >= 0x40100000L\n#define ossl_ASN1_STRING_get_length ASN1_STRING_get_length\n#else\nstatic size_t ossl_ASN1_STRING_get_length",
+         "#ifdef LAMPAUA_HAVE_ASN1_STRING_GET_LENGTH\n#define ossl_ASN1_STRING_get_length ASN1_STRING_get_length\n#else\nstatic size_t ossl_ASN1_STRING_get_length"),
+    )
+    found = [(old, new) for old, new in guards if old in original or new in original]
+    if len(found) != 1:
         raise ValueError("Unexpected curl ASN1 fallback guard")
+    old, new = found[0]
+    if original.count(old) + original.count(new) != 1:
+        raise ValueError("Unexpected curl ASN1 fallback guard")
+    updated = original.replace(old, new)
     anchor = 'include("$ENV{LAMPAUA_MPV_SCRIPTS}/static-openssl.cmake")'
     marker = 'include("$ENV{LAMPAUA_MPV_SCRIPTS}/curl-openssl-compat.cmake")'
     matches = list(re.finditer(rf"(?m)^([ \t]*){re.escape(anchor)}$", text))

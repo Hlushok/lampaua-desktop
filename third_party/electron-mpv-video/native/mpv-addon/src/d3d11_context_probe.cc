@@ -38,9 +38,9 @@ class ProbeWorker : public Napi::AsyncWorker {
     completion_ = thread_.submit([this, caller] {
       result_.render_thread = std::this_thread::get_id() != caller;
       result_.api_version = mpv_client_api_version();
-      if (result_.api_version != MPV_MAKE_VERSION(2, 6)) {
+      if (result_.api_version != MPV_CLIENT_API_VERSION) {
         result_.code = "MPV_D3D11_API";
-        result_.error = "MPV D3D11 requires runtime client API 2.6";
+        result_.error = "MPV D3D11 runtime API must match the build headers";
         return;
       }
 #if MPV_CLIENT_API_VERSION >= MPV_MAKE_VERSION(2, 6)

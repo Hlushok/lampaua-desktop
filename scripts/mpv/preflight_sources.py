@@ -118,6 +118,7 @@ if __name__ == "__main__":
     parser.add_argument("--config", type=Path)
     parser.add_argument("--plan", action="store_true")
     parser.add_argument("--prepare-patches", action="store_true")
+    parser.add_argument("--recipes", type=Path)
     args = parser.parse_args()
     pins = load_lock(args.lock)
     projects = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (args.sources / "projects").glob("*.json")}
@@ -132,6 +133,9 @@ if __name__ == "__main__":
         if not config:
             raise ValueError("Build configuration is required for source verification")
         verify_extras(args.sources, projects, config)
+        if args.prepare_patches and args.recipes:
+            from check_recipe_patches import check
+            check(args.recipes, {name: projects[name] for name in names}, config)
         check_curl_layout(projects)
         if config.get("nativeD3d11"):
             check_options(projects["ffmpeg"])

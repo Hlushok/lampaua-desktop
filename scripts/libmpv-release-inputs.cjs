@@ -4,7 +4,9 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 
 function verifyProvenance(runtime, inventory, receipt, config, lock) {
-  assert.ok(["d3d11", "d3d11-next"].includes(runtime.sourceVariant));
+  assert.ok(
+    ["d3d11", "d3d11-next", "d3d11-refresh"].includes(runtime.sourceVariant),
+  );
   for (const [field, accepted] of Object.entries({
     sha256: "sdkSha256",
     dllSha256: "dllSha256",
@@ -14,7 +16,7 @@ function verifyProvenance(runtime, inventory, receipt, config, lock) {
     clientApiVersion: "clientApiVersion",
   }))
     assert.equal(runtime[field], receipt[accepted], field);
-  assert.equal(runtime.clientApiVersion, 131078);
+  assert.equal(runtime.clientApiVersion, config.clientApiVersion ?? 131078);
   for (const field of ["mpvCommit", "ffmpegCommit", "cpu"])
     assert.equal(runtime[field], config[field], field);
   assert.equal(runtime.cpu, "x86-64");
@@ -35,12 +37,14 @@ function verifyReleaseInputs(root = path.resolve(__dirname, "..")) {
   const read = (name) =>
     JSON.parse(fs.readFileSync(path.join(root, name), "utf8"));
   const runtime = read("build/libmpv-runtime.json");
-  assert.ok(["d3d11", "d3d11-next"].includes(runtime.sourceVariant));
+  assert.ok(
+    ["d3d11", "d3d11-next", "d3d11-refresh"].includes(runtime.sourceVariant),
+  );
   const variant = runtime.sourceVariant;
   const config = read(`build/libmpv-source-build.${variant}.json`);
   assert.match(
     config.sourceLock,
-    /^libmpv-source-lock(?:\.d3d11-next)?\.json$/,
+    /^libmpv-source-lock(?:\.d3d11-(?:next|refresh))?\.json$/,
   );
   const receipt = read(`build/libmpv-${variant}-test.json`);
   const inventoryFile = path.join(root, "licenses/libmpv/inventory.json");

@@ -6,11 +6,22 @@ const { pathToFileURL } = require("node:url");
 const { createRequire } = require("node:module");
 const root = path.resolve(__dirname, "..");
 const release = process.argv.includes("--release");
-const d3d11Next = process.argv.includes("--d3d11-next");
+const d3d11Refresh = process.argv.includes("--d3d11-refresh");
+const d3d11Next = process.argv.includes("--d3d11-next") || d3d11Refresh;
+if (
+  ["--d3d11", "--d3d11-next", "--d3d11-refresh"].filter((flag) =>
+    process.argv.includes(flag),
+  ).length > 1
+)
+  throw new Error("Select one D3D11 candidate variant");
 if (d3d11Next && process.argv.includes("--d3d11"))
   throw new Error("Select one D3D11 candidate variant");
 const d3d11 = process.argv.includes("--d3d11") || d3d11Next;
-const candidateVariant = d3d11Next ? "d3d11-next" : "d3d11";
+const candidateVariant = d3d11Refresh
+  ? "d3d11-refresh"
+  : d3d11Next
+    ? "d3d11-next"
+    : "d3d11";
 const candidateIndex = process.argv.indexOf("--candidate-sdk");
 if (d3d11 && release)
   throw new Error("D3D11 candidates are test-only; --release is forbidden");
@@ -26,7 +37,7 @@ if (!d3d11 && candidateIndex >= 0)
 const cache = path.join(
   root,
   d3d11Next
-    ? ".cache/mpv-desktop-d3d11-next-test"
+    ? `.cache/mpv-desktop-${candidateVariant}-test`
     : d3d11
       ? ".cache/mpv-desktop-d3d11-test"
       : ".cache/mpv-desktop-test",
@@ -292,7 +303,9 @@ async function main() {
     lampauaMpvTest: !release,
     ...(d3d11 ? { lampauaMpvD3d11Test: true } : {}),
     ...(d3d11Next ? { lampauaMpvD3d11NextTest: true } : {}),
-    ...(release && ["d3d11", "d3d11-next"].includes(mpvRuntime.sourceVariant)
+    ...(d3d11Refresh ? { lampauaMpvD3d11RefreshTest: true } : {}),
+    ...(release &&
+    ["d3d11", "d3d11-next", "d3d11-refresh"].includes(mpvRuntime.sourceVariant)
       ? { lampauaMpvD3d11: true }
       : {}),
     lampauaMpv: true,
@@ -351,7 +364,13 @@ async function main() {
   run(process.execPath, [
     path.join(root, "scripts/verify-mpv-staging.js"),
     ...(release ? ["--release"] : []),
-    ...(d3d11Next ? ["--d3d11-next"] : d3d11 ? ["--d3d11"] : []),
+    ...(d3d11Refresh
+      ? ["--d3d11-refresh"]
+      : d3d11Next
+        ? ["--d3d11-next"]
+        : d3d11
+          ? ["--d3d11"]
+          : []),
   ]);
   run(process.execPath, [
     path.join(root, "scripts/verify-mpv-native-lifecycle.cjs"),
@@ -363,7 +382,7 @@ async function main() {
   const output = path.join(
     root,
     d3d11Next
-      ? "dist/mpv-desktop-d3d11-next-test"
+      ? `dist/mpv-desktop-${candidateVariant}-test`
       : d3d11
         ? "dist/mpv-desktop-d3d11-test"
         : release

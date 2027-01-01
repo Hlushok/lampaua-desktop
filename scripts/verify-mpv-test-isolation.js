@@ -29,7 +29,13 @@ async function main() {
   const packageStart = builder.indexOf("  const pkg = {");
   const packageEnd = builder.indexOf("  for (const key of [", packageStart);
   assert.ok(packageStart >= 0 && packageEnd > packageStart);
-  for (const sourceVariant of ["d3d11", "d3d11-next", "baseline", undefined]) {
+  for (const sourceVariant of [
+    "d3d11",
+    "d3d11-next",
+    "d3d11-refresh",
+    "baseline",
+    undefined,
+  ]) {
     for (const release of [false, true]) {
       const pkg = vm.runInNewContext(
         `${builder.slice(packageStart, packageEnd)}\npkg`,
@@ -42,12 +48,14 @@ async function main() {
           release,
           d3d11: false,
           d3d11Next: false,
+          d3d11Refresh: false,
           mpvRuntime: { sourceVariant },
         },
       );
       assert.equal(
         pkg.lampauaMpvD3d11 === true,
-        release && ["d3d11", "d3d11-next"].includes(sourceVariant),
+        release &&
+          ["d3d11", "d3d11-next", "d3d11-refresh"].includes(sourceVariant),
         `Production D3D11 flag: ${sourceVariant}, release=${release}`,
       );
       assert.equal(pkg.lampauaMpvD3d11Test, undefined);
@@ -94,6 +102,7 @@ async function main() {
               env: { APPDATA: appData },
             },
             d3d11Next,
+            d3d11Refresh: false,
             reuseTestProfile,
             runId,
             output,
@@ -248,6 +257,30 @@ async function main() {
     ["sessionData", path.join("D:/AppData", "LampaUaDesktopMpvD3d11NextTest")],
   ]);
   assert.equal(nextMode.isMpvD3d11Enabled(), true);
+  const refreshPaths = [];
+  const refreshMode = load(
+    "src/modules/mpv/testMode.js",
+    {
+      "../../../package.json": {
+        lampauaMpvTest: true,
+        lampauaMpvD3d11Test: true,
+        lampauaMpvD3d11NextTest: true,
+        lampauaMpvD3d11RefreshTest: true,
+      },
+    },
+    { process: { platform: "win32", arch: "x64", argv: [] } },
+  );
+  refreshMode.bootstrapMpvTest({
+    ...app,
+    setPath: (key, value) => refreshPaths.push([key, value]),
+  });
+  assert.deepEqual(refreshPaths, [
+    ["userData", path.join("D:/AppData", "LampaUaDesktopMpvD3d11RefreshTest")],
+    [
+      "sessionData",
+      path.join("D:/AppData", "LampaUaDesktopMpvD3d11RefreshTest"),
+    ],
+  ]);
   for (const [arch, d3d11Flag] of [
     ["arm64", true],
     ["x64", false],

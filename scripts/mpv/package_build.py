@@ -9,7 +9,7 @@ import subprocess
 import tarfile
 
 from capture_source import digest
-from apply_source_patches import load_config, verify_patches, within
+from apply_source_patches import load_config, verify_patches, within, pinned_client_api
 
 
 def variant_paths(root, variant):
@@ -19,6 +19,8 @@ def variant_paths(root, variant):
         return root / "build/libmpv-source-build.d3d11.json", root / "dist/libmpv-own-d3d11"
     if variant == "d3d11-next":
         return root / "build/libmpv-source-build.d3d11-next.json", root / "dist/libmpv-own-d3d11-next"
+    if variant == "d3d11-refresh":
+        return root / "build/libmpv-source-build.d3d11-refresh.json", root / "dist/libmpv-own-d3d11-refresh"
     raise ValueError(f"Unsupported build variant: {variant}")
 
 
@@ -91,9 +93,9 @@ def package(work, root, variant="baseline"):
         client = sdk / "include/mpv/client.h"
         api = re.search(r"(?m)^#define\s+MPV_CLIENT_API_VERSION\s+MPV_MAKE_VERSION\(\s*(\d+)\s*,\s*(\d+)\s*\)",
                         client.read_text(encoding="utf-8") if client.is_file() else "")
-        if not api or tuple(map(int, api.groups())) != (2, 6):
-            raise ValueError("Candidate SDK requires the pinned client API 2.6")
-        api_version = (2 << 16) | 6
+        api_version = pinned_client_api(config)
+        if not api or (int(api[1]) << 16) | int(api[2]) != api_version:
+            raise ValueError(f"Candidate SDK requires pinned client API {api_version >> 16}.{api_version & 65535}")
     dll = sdk / "libmpv-2.dll"
     prefix = work / "build/install/bin/cross-objdump"
     pe = subprocess.check_output([str(prefix), "-p", str(dll)], text=True)
@@ -152,7 +154,7 @@ if __name__ == "__main__":
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--check-repository", action="store_true")
-    parser.add_argument("--variant", choices=("baseline", "d3d11", "d3d11-next"), default="baseline")
+    parser.add_argument("--variant", choices=("baseline", "d3d11", "d3d11-next", "d3d11-refresh"), default="baseline")
     args = parser.parse_args()
     if args.check_repository:
         print(f"Build checkout revision: {repository_revision(args.root)}")

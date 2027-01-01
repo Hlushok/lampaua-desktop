@@ -1,5 +1,8 @@
 # LampaUa Desktop 2.x: Release Maintenance
 
+Повне оновлення компонентів 2.2.0, MPV API 2.8 і приймання пакетів:
+[2.2-update.md](2.2-update.md).
+
 Виправлення Windows-пакування й остаточне приймання 2.1.1:
 [2.1.1-maintenance.md](2.1.1-maintenance.md).
 

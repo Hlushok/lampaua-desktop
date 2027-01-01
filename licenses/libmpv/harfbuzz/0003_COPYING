@@ -1,21 +1,31 @@
-    MIT License
+ja-runs.txt
+===========
 
-    Copyright (c) Microsoft Corporation.
+Derived from the copyright-expired Japanese novel "Wagahai wa Neko de
+Aru" (吾輩は猫である) by Natsume Soseki (夏目漱石), first published in
+1905 and 1906.  The source text was prepared and distributed by Aozora
+Bunko, which permits free reproduction, redistribution, sharing, and
+adaptation of its copyright-expired files:
 
-    Permission is hereby granted, free of charge, to any person obtaining a copy
-    of this software and associated documentation files (the "Software"), to deal
-    in the Software without restriction, including without limitation the rights
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    copies of the Software, and to permit persons to whom the Software is
-    furnished to do so, subject to the following conditions:
+  https://www.aozora.gr.jp/guide/kijyunn.html
 
-    The above copyright notice and this permission notice shall be included in all
-    copies or substantial portions of the Software.
+Work and source-file information:
 
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    SOFTWARE
+  https://www.aozora.gr.jp/cards/000148/card789.html
+  https://www.aozora.gr.jp/cards/000148/files/789_ruby_5639.zip
+
+Downloaded source ZIP SHA-256:
+
+  6545750b89ee2c57f215a65079eeab56ee7c997373b7b86e5b00ae74fe69208f
+
+Source edition: "Natsume Soseki Zenshu 1", Chikuma Bunko, Chikuma
+Shobo, first printing dated September 29, 1987.  Text entered by
+柴田卓治.  Proofread by 渡部峰子, おのしげひこ, 田尻幹二,
+高橋真也, しず, and 瀬戸さえ子.
+
+For this performance corpus, the Shift-JIS source was converted to
+UTF-8; its header, footer, ruby readings, and Aozora annotations were
+removed; and a 100,000-character sample of Han, Hiragana, Katakana, or
+Inherited characters was retained from the beginning of the work.  Each
+line is one Unicode-script run.  Common and other scripts are omitted
+and act as run boundaries.

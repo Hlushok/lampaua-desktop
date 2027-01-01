@@ -9,6 +9,7 @@ function verifyPreservation(workflow) {
     "baseline",
     "d3d11",
     "d3d11-next",
+    "d3d11-refresh",
   ]);
   assert.equal(workflow.on.workflow_dispatch.inputs.variant.default, "d3d11");
   assert.deepEqual(workflow.permissions, {
@@ -22,7 +23,7 @@ function verifyPreservation(workflow) {
   );
   assert.equal(
     download.with.name,
-    "${{ inputs.variant == 'd3d11-next' && 'lampaua-libmpv-own-x64-d3d11-next' || inputs.variant == 'd3d11' && 'lampaua-libmpv-own-x64-d3d11' || 'lampaua-libmpv-own-x64' }}",
+    "${{ inputs.variant == 'd3d11-refresh' && 'lampaua-libmpv-own-x64-d3d11-refresh' || inputs.variant == 'd3d11-next' && 'lampaua-libmpv-own-x64-d3d11-next' || inputs.variant == 'd3d11' && 'lampaua-libmpv-own-x64-d3d11' || 'lampaua-libmpv-own-x64' }}",
   );
   assert.equal(download.with["run-id"], "${{ inputs.source_run }}");
   assert.equal(download.with.repository, "Hlushok/lampaua-desktop");
@@ -77,7 +78,7 @@ const versions = {
   "actions/setup-python": "v7.1.0",
   "actions/upload-artifact": "v7.0.2",
   "actions/download-artifact": "v8.0.2",
-  "softprops/action-gh-release": "v3.0.6",
+  "softprops/action-gh-release": "v3.1.0",
 };
 const workflows = new Map();
 for (const name of fs.readdirSync(path.join(root, ".github/workflows"))) {
@@ -131,6 +132,11 @@ for (const name of ["build.yml", "validate.yml", "sync-upstream.yml"]) {
   );
 }
 const pkg = require("../package.json");
+assert.equal(
+  workflows.get("build.yml").jobs.release.if,
+  "startsWith(github.ref, 'refs/tags/v')",
+  "Manual branch builds must preserve artifacts without creating release tags",
+);
 for (const name of ["sync-upstream.yml", "validate.yml"])
   for (const job of Object.values(workflows.get(name).jobs))
     for (const value of Object.values(job.env || {}))
@@ -153,7 +159,7 @@ assert.equal(
   pkg.scripts["audit:production"],
   "yarn npm audit --all --recursive --environment production --no-deprecations",
 );
-assert.equal(pkg.devDependencies.electron, "45.8.1");
+assert.equal(pkg.devDependencies.electron, "45.8.3");
 assert.equal(workflows.get("build-libmpv.yml").permissions.contents, "read");
 const preservation = workflows.get("preserve-libmpv.yml");
 verifyPreservation(preservation);
