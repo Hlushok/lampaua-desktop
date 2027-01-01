@@ -132,6 +132,11 @@ for (const name of ["build.yml", "validate.yml", "sync-upstream.yml"]) {
   );
 }
 const pkg = require("../package.json");
+assert.equal(
+  workflows.get("build.yml").jobs.release.if,
+  "startsWith(github.ref, 'refs/tags/v')",
+  "Manual branch builds must preserve artifacts without creating release tags",
+);
 for (const name of ["sync-upstream.yml", "validate.yml"])
   for (const job of Object.values(workflows.get(name).jobs))
     for (const value of Object.values(job.env || {}))
