@@ -377,6 +377,12 @@ async function main() {
     path.join(electronDirectory, "electron.exe"),
     path.join(runtime, "native/mpv_addon.node"),
   ]);
+  run(process.execPath, [
+    path.join(root, "scripts/verify-mpv-color.cjs"),
+    path.join(electronDirectory, "electron.exe"),
+    path.join(runtime, "native/mpv_addon.node"),
+    ...(process.env.GITHUB_ACTIONS === "true" ? ["--allow-no-hardware"] : []),
+  ]);
   if (process.argv.includes("--stage-only")) return;
   const { build, Platform, Arch } = require("electron-builder");
   const output = path.join(
