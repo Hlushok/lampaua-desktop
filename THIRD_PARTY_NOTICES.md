@@ -15,19 +15,19 @@ release of Lampa, Electron or mpv.
 
 ## Windows x64 Runtime
 
-- Official Electron 45.0.0: https://github.com/electron/electron,
-  tag v45.0.0. Electron/Chromium license files remain in the package.
+- Official Electron 45.8.3: https://github.com/electron/electron,
+  tag v45.8.3. Electron/Chromium license files remain in the package.
   AC3/EAC3 playback uses the bundled libmpv rather than a custom Electron build.
 - libmpv: own baseline-CPU x64 D3D11 build, SDK lampaua-libmpv-x64-sdk.7z.
 - Build recipes: https://github.com/shinchiro/mpv-winbuild-cmake,
-  commit 1f8d2e76255abc48f0456d9be99b4cab9c6566e6.
+  commit 75033c1e5b207aee88d0c44a5839331ba64dfb5d.
 - mpv source: https://github.com/mpv-player/mpv,
-  commit 82667e3cb116969ec930897a6bf22395e8cd2c36.
+  commit 26d96d4092fd89037b14eb8cf6d873bda23e0a05.
   This revision includes the upstream-native D3D11 render API without a
   backport patch. Its effective-source receipt is preserved in the
   corresponding-source archive.
 - FFmpeg source: https://github.com/FFmpeg/FFmpeg,
-  commit 86444dd36834875f274f57705762c5448379d644.
+  commit 76128e4db03178ad74f1283062d0c6c6923a22fc.
 
 The selected libmpv contains GPL components and FFmpeg configured with
 --enable-gpl and --enable-version3. Do not describe this binary as LGPL-only.

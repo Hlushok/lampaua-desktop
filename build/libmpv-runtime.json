@@ -1,31 +1,31 @@
 {
   "repository": "Hlushok/lampaua-desktop",
-  "tag": "v2.0.4",
+  "tag": "v2.2.0",
   "asset": "lampaua-libmpv-x64-sdk.7z",
-  "sha256": "fbfcffda2f64a862fb2760915059f54426db642aeb79c711ea94146320770c51",
-  "dllSha256": "a216726fa333d92596d28382bcf5dc221d6fa48c31b4b524a21d01d26ee95fb1",
-  "mpvCommit": "82667e3cb116969ec930897a6bf22395e8cd2c36",
-  "ffmpegCommit": "86444dd36834875f274f57705762c5448379d644",
-  "sourceBuildCommit": "3761a32b9ebc448a3b9fc861bc21fa90409b7d08",
-  "sourceVariant": "d3d11-next",
+  "sha256": "c6a04e0b334f7d20b3a3d91b20f3db5679a2faae828982009ca4bd4da6c1d911",
+  "dllSha256": "ce98d4861d5ab1afd145f83501906cb72c54f0e1ee574e26f6a4a61319dd36d2",
+  "mpvCommit": "26d96d4092fd89037b14eb8cf6d873bda23e0a05",
+  "ffmpegCommit": "76128e4db03178ad74f1283062d0c6c6923a22fc",
+  "sourceBuildCommit": "95208c3a390539c9d9445ec0524d4dc6694ec6ec",
+  "sourceVariant": "d3d11-refresh",
   "nativeD3d11": true,
-  "clientApiVersion": 131078,
-  "effectiveTreeSha256": "8ed1783079ea443e739c44e6f80dafc6aff32081127bd66153d46b3174e2a332",
+  "clientApiVersion": 131080,
+  "effectiveTreeSha256": "eb8329206dd40673a921410659e2277be85c518f2e64ff43706a42d1fc285982",
   "patches": [],
   "cpu": "x86-64",
-  "sourceRun": "https://github.com/Hlushok/lampaua-desktop/actions/runs/40929887820",
+  "sourceRun": "https://github.com/Hlushok/lampaua-desktop/actions/runs/53048321176",
   "sourceAsset": "lampaua-libmpv-x64-sources.tar.gz",
-  "sourceSha256": "d7a704d8e6401cfa1da938a90129561d774296830bd9ec66b69cf3df46d9aee1",
+  "sourceSha256": "15eb5f3c19567efac6718f20e7a38f2e27b75dde56d3abb02497ecff5babd850",
   "sourceParts": [
     {
       "asset": "lampaua-libmpv-x64-sources.tar.gz.001",
-      "sha256": "d2fa36bcecc2d3ecbaca3087c2112403b68fdf1196b9699ff745c6230be21445",
+      "sha256": "2e6bd2118f2f1ffb05723b2ed320e1002d001bdbcbe37183e61388429e2f69ce",
       "size": 1610612736
     },
     {
       "asset": "lampaua-libmpv-x64-sources.tar.gz.002",
-      "sha256": "8a0f368041a52db3d8d93f8c463f78883a000ef6f8b304c805cd528971f881d1",
-      "size": 1232296255
+      "sha256": "f5255c0735aaae0c504efe3e2f23a350b2f5382bd5124ae1f88bfb315f0424f2",
+      "size": 1278794906
     }
   ]
 }
