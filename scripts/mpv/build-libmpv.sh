@@ -106,7 +106,7 @@ if [ "${pins[5]}" = true ]; then
   cmake --build "$work/build" --target openssl --parallel 1
   python3 "$LAMPAUA_MPV_SCRIPTS/verify_openssl_vector_moves.py" \
     --archive "$work/build/install/x86_64-w64-mingw32/lib/libcrypto.a" \
-    --prefix "$work/build/install/bin/x86_64-w64-mingw32-" \
+    --prefix "$work/build/install/bin/cross-" \
     --output "$LAMPAUA_MPV_SOURCES/openssl-vector-moves.json"
 fi
 cmake --build "$work/build" --target "$target" --parallel 1
