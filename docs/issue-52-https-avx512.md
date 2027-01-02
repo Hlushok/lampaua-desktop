@@ -61,3 +61,11 @@ timed out for the pinned GCC/binutils inputs. Build `53291038308` seeds the
 original GNU filenames from HTTPS mirrors and verifies the unchanged lockfile
 hashes before CMake uses them. Local real downloads of GCC, binutils and libiconv
 passed those exact hashes; source identity and compiler versions are unchanged.
+
+Build `53291038308` then compiled OpenSSL with the requested assembler flag,
+but stopped at our new inspection because Win64 names the archive member
+`libcrypto-lib-aes_vaes512_intrinsics.obj`, whereas the initial checker expected
+`.o`. Corrected the member recognition and added positive/negative inspection
+tests. The aligned-spill rejection remains in place. Native build `53298882908`
+uses commit `c463612037ba76f3b0e8626eaaa227364a28546b`; its complete SDK/source
+and instruction-check acceptance are pending.

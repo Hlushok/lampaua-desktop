@@ -121,7 +121,12 @@ async function main() {
     }
   }
   console.log(
-    JSON.stringify({ httpsInitializationPassed: true, dllSha256, results }),
+    JSON.stringify({
+      httpsInitializationPassed: true,
+      cpu: require("node:os").cpus()[0]?.model,
+      dllSha256,
+      results,
+    }),
   );
 }
 
