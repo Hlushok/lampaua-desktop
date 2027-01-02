@@ -46,8 +46,22 @@ packaging checks software mode; workstation acceptance checks both modes.
 - Native compilation and archive-instruction verification: passed in run `53298882908`; packaging recovery passed in `53311720502`.
 - Published 2.2.1 control on maintainer CPU: six HTTPS attempts passed.
 - New DLL HTTPS: six attempts passed on maintainer Intel i7-8650U in software/D3D11 modes. HTTPS neutral 1080p/4K HDR decoding and color checks passed in both modes. The packaged app also passed actual HTTPS playback with `d3d11va`, neutral-color/black-bar pixel checks and timeline QA.
-- Standard 2.2.2 preview Windows installer/portable: passed 924 packaged-file hashes, production flags and KinoHub icons. All platform builds passed in run `53313130392` (attempt 2). SDK and both corresponding-source parts were independently audited and preserved by successful run `53313858333`. Final tagged-release byte verification remains pending.
+- Standard 2.2.2 Windows installer/portable: passed 924 packaged-file hashes, production flags and KinoHub icons. Preview builds passed in run `53313130392` (attempt 2); all three final platform build jobs passed in run `53315894857`. SDK and both corresponding-source parts passed independent local/CI audits. All 20 published assets and updater manifests were verified.
 - Reporter Ryzen acceptance: pending after delivery of the ordinary update.
+
+Stable [2.2.2](https://github.com/Hlushok/lampaua-desktop/releases/tag/v2.2.2)
+was published on 2027-01-02 from tag commit
+`92d1a0d295ceb822f5660256c0809fbdc323c85d`. The final CI publisher stalled
+on re-uploading the last corresponding-source part after completing the
+application uploads. Its publishing job was cancelled; the exact verified
+part was uploaded separately, then all 20 assets were checked before publication.
+The anonymous public Windows installer (174,448,732 bytes) matched the tested
+file SHA-256 `c101303a3369153d56a9992bca7986a435fda53a0e61540e2dff4e88732adb85`.
+Anonymous updater metadata reports 2.2.2, and SDK/both source parts are public.
+
+Final packaged 4K HEVC/P010 playback also passed a 30-second sample with
+`d3d11va`: 23.986 consumer frames/s, zero additional player/decoder drops.
+This measures consumer arrival/GPU submission, not physical panel presentation.
 
 Published 2.2.1 assets and installed production profiles are not modified.
 

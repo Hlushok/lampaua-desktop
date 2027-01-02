@@ -60,6 +60,16 @@ Both returned a different decoded frame after an exact seek to two seconds
 The ordinary packaged 2.2.2 application also passed actual UI installation,
 start, switching to MatriX with the owned TSR process stopped, and returning
 to the retained TSR installation (`.cache/tsr-ui-1798902551589/results.json`).
-Final tagged-release byte verification remains pending.
+The final tagged package repeated the actual UI check successfully
+(`.cache/tsr-ui-1798903551536/results.json`). All 20 stable release assets and
+updater manifests passed byte/hash checks; the anonymous public installer
+matched the tested build after publication.
 Author performance claims are not independent Desktop
 Windows measurements; no speed multiplier is asserted by this integration.
+
+## Next release
+
+The maintainer requested removing managed TorrServer MatriX after 2.2.2 and
+keeping TSR. Keep the current 2.2.2 release unchanged. Preserve existing data
+and externally configured server URLs during migration. Windows ARM64 currently
+has no upstream TSR binary; resolve its local-server support as part of removal.
