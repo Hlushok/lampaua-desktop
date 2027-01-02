@@ -19,7 +19,7 @@ The reporter's Ryzen 9 9950X3D selects AVX-512; the maintainer's Intel i7-8650U
 does not. The exact published DLL completes the minimal HTTPS error test on
 the maintainer's machine, so that result does not refute the Ryzen failure.
 
-## Repair under test
+## Repair for 2.2.2
 
 Set GNU assembler's `-muse-unaligned-vector-move` through OpenSSL's compile
 flags, only in the refreshed Windows x64 source-build configuration. It emits
@@ -46,7 +46,18 @@ packaging checks software mode; workstation acceptance checks both modes.
 - Native rebuild and archive-instruction verification: pending.
 - Published 2.2.1 control on maintainer CPU: six HTTPS attempts passed.
 - New DLL HTTPS, normal HTTPS media, color, 4K playback and timeline: pending.
-- Isolated Windows test package and corresponding sources: pending.
-- Reporter Ryzen test: pending; requires delivery of a test package first.
+- Standard 2.2.2 Windows installer/portable and corresponding sources: pending.
+- Reporter Ryzen acceptance: pending after delivery of the ordinary update.
 
 Published 2.2.1 assets and installed production profiles are not modified.
+
+The requested deliverable is the ordinary 2.2.2 application, built through the
+existing release workflow. No separate diagnostic application, alternate user
+profile or custom launcher is delivered. The reporter can update their existing
+installation and check the same HTTPS stream in their normal environment.
+
+Native build `53289084485` stopped before compilation because `ftp.gnu.org`
+timed out for the pinned GCC/binutils inputs. Build `53291038308` seeds the
+original GNU filenames from HTTPS mirrors and verifies the unchanged lockfile
+hashes before CMake uses them. Local real downloads of GCC, binutils and libiconv
+passed those exact hashes; source identity and compiler versions are unchanged.
