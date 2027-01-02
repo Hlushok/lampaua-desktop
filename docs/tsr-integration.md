@@ -45,6 +45,13 @@ stand attempt correctly hit the default loopback restriction; an unsupported
 handshake in the stand was corrected before accepting results. No production
 server or external swarm was used.
 
+The source application's real settings UI also passed download/start, switching
+to MatriX with the owned TSR process stopped, and switching back with the TSR
+installation retained. The test used an isolated profile and actual upstream
+Windows binary (`.cache/tsr-ui-1798898741920/results.json`). Failed local
+start/restart/reinstall operations preserve the previously configured Lampa
+server URL.
+
 Packaged application UI, native playback/seek through TSR and final release
 bytes remain pending. Author performance claims are not independent Desktop
 Windows measurements; no speed multiplier is asserted by this integration.

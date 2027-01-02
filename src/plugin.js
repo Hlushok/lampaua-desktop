@@ -2546,8 +2546,10 @@
               "--port",
               tsPort,
             ]);
-            Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
-            Lampa.Storage.set("torrserver_use_link", "one");
+            if (result.success) {
+              Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
+              Lampa.Storage.set("torrserver_use_link", "one");
+            }
 
             setTimeout(updateTsStatus, 1000);
 
@@ -2605,8 +2607,10 @@
               "--port",
               tsPort,
             ]);
-            Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
-            Lampa.Storage.set("torrserver_use_link", "one");
+            if (result.success) {
+              Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
+              Lampa.Storage.set("torrserver_use_link", "one");
+            }
 
             setTimeout(updateTsStatus, 1000);
             Lampa.Loading.stop();
@@ -2639,8 +2643,10 @@
               tsPort,
             ]);
 
-            Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
-            Lampa.Storage.set("torrserver_use_link", "one");
+            if (result.success) {
+              Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
+              Lampa.Storage.set("torrserver_use_link", "one");
+            }
 
             setTimeout(updateTsStatus, 1000);
             Lampa.Loading.stop();
