@@ -89,6 +89,9 @@ if [ "$phase" != compile ]; then
   if [ "$variant" = d3d11 ] || [ "$variant" = d3d11-next ]; then
     python3 "$LAMPAUA_MPV_SCRIPTS/seed_source_download.py" --work "$work" --lock "$root/build/${pins[4]}"
   fi
+  if [ "${pins[5]}" = true ]; then
+    python3 "$LAMPAUA_MPV_SCRIPTS/seed_gnu_sources.py" --work "$work" --lock "$root/build/${pins[4]}"
+  fi
   cmake --build "$work/build" --target "${source_targets[@]}" --parallel 2
   bash "$LAMPAUA_MPV_SCRIPTS/vendor-rust.sh" "$work/trees/subrandr"
 fi
