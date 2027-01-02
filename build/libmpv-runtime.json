@@ -1,31 +1,31 @@
 {
   "repository": "Hlushok/lampaua-desktop",
-  "tag": "v2.2.0",
+  "tag": "v2.2.2",
   "asset": "lampaua-libmpv-x64-sdk.7z",
-  "sha256": "c6a04e0b334f7d20b3a3d91b20f3db5679a2faae828982009ca4bd4da6c1d911",
-  "dllSha256": "ce98d4861d5ab1afd145f83501906cb72c54f0e1ee574e26f6a4a61319dd36d2",
+  "sha256": "1bc1b76b72f825bc534a1bb49bc8b856752aaa9da34c1b0c1bd9f6016160d767",
+  "dllSha256": "5271b7bada4558359ead1e775be4edd3cc9cd726d44d5bd2c4556d3195ec03d9",
   "mpvCommit": "26d96d4092fd89037b14eb8cf6d873bda23e0a05",
   "ffmpegCommit": "76128e4db03178ad74f1283062d0c6c6923a22fc",
-  "sourceBuildCommit": "95208c3a390539c9d9445ec0524d4dc6694ec6ec",
+  "sourceBuildCommit": "748fc1ad223725b35e8b8fca312bae6d54bfd119",
   "sourceVariant": "d3d11-refresh",
   "nativeD3d11": true,
   "clientApiVersion": 131080,
   "effectiveTreeSha256": "eb8329206dd40673a921410659e2277be85c518f2e64ff43706a42d1fc285982",
   "patches": [],
   "cpu": "x86-64",
-  "sourceRun": "https://github.com/Hlushok/lampaua-desktop/actions/runs/53048321176",
+  "sourceRun": "https://github.com/Hlushok/lampaua-desktop/actions/runs/53311720502",
   "sourceAsset": "lampaua-libmpv-x64-sources.tar.gz",
-  "sourceSha256": "15eb5f3c19567efac6718f20e7a38f2e27b75dde56d3abb02497ecff5babd850",
+  "sourceSha256": "4f7d3a10887b08b45480f842e07784fa41ef49895bc2a042c024cc60a5c0c5cd",
   "sourceParts": [
     {
       "asset": "lampaua-libmpv-x64-sources.tar.gz.001",
-      "sha256": "2e6bd2118f2f1ffb05723b2ed320e1002d001bdbcbe37183e61388429e2f69ce",
+      "sha256": "c5ef8bb4139bfac309f2af3acbbd5454a1fe69afdcb6f9b6bef951ab084ed987",
       "size": 1610612736
     },
     {
       "asset": "lampaua-libmpv-x64-sources.tar.gz.002",
-      "sha256": "f5255c0735aaae0c504efe3e2f23a350b2f5382bd5124ae1f88bfb315f0424f2",
-      "size": 1278794906
+      "sha256": "ba67e0bcc5a70bca024eb97a3e3080d63e517868830d7a214b5a465a8567fbe4",
+      "size": 1278693996
     }
   ]
 }

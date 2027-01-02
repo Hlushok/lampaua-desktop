@@ -172,5 +172,13 @@ jobs:
             dist/libmpv-source-parts/lampaua-libmpv-x64-sources.tar.gz.001 \
             dist/libmpv-source-parts/lampaua-libmpv-x64-sources.tar.gz.002; do
             [[ "$(gh release view "$TARGET_TAG" --repo Hlushok/lampaua-desktop --json isDraft --jq .isDraft)" == true ]]
+            name="$(basename "$file")"
+            expected="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            gh api 'repos/Hlushok/lampaua-desktop/releases?per_page=100' > current-releases.json
+            existing="$(jq -r --arg tag "$TARGET_TAG" --arg name "$name" '.[] | select(.tag_name == $tag and .draft) | .assets[] | select(.name == $name) | .digest' current-releases.json)"
+            if [ -n "$existing" ]; then
+              [[ "$existing" == "$expected" ]]
+              continue
+            fi
             gh release upload "$TARGET_TAG" "$file" --repo Hlushok/lampaua-desktop
           done

@@ -925,15 +925,30 @@
       },
 
       // TorrServer
+      app_settings_ts_engine_name: {
+        ru: "Локальный торрент-сервер",
+        en: "Local torrent server",
+        uk: "Локальний торрент-сервер",
+      },
+      app_settings_ts_engine_description: {
+        ru: "TSR — лёгкий сервер с API TorrServer. При смене текущий локальный сервер остановится; запуск — кнопкой ниже.",
+        en: "TSR is a lightweight TorrServer-compatible server. Switching stops the local server; use Start to launch the selected one.",
+        uk: "TSR — легкий сервер з API TorrServer. Зміна зупиняє локальний сервер; вибраний сервер запускається кнопкою нижче.",
+      },
+      app_settings_ts_gst_matrix_only: {
+        ru: "GStreamer доступен только для TorrServer MatriX",
+        en: "GStreamer is available only with TorrServer MatriX",
+        uk: "GStreamer доступний лише для TorrServer MatriX",
+      },
       app_settings_ts_field_name: {
-        ru: "TorrServer",
-        en: "TorrServer",
-        uk: "TorrServer",
+        ru: "TSR / TorrServer",
+        en: "TSR / TorrServer",
+        uk: "TSR / TorrServer",
       },
       app_settings_ts_field_description: {
-        ru: "Управление TorrServer",
-        en: "Control TorrServer",
-        uk: "Керування TorrServer",
+        ru: "Управление TSR / TorrServer",
+        en: "Control TSR / TorrServer",
+        uk: "Керування TSR / TorrServer",
       },
       app_settings_ts_autostart_field_name: {
         ru: "Автозапуск при старте Lampa",
@@ -951,14 +966,14 @@
         uk: "Якщо не знаєте навіщо це, залиште 8090",
       },
       app_settings_ts_port_ok: {
-        ru: "Успешно изменено, перезапустите TorrServer",
-        en: "Successfully changed, restart TorrServer",
-        uk: "Успішно змінено, перезапустіть TorrServer",
+        ru: "Успешно изменено, перезапустите TSR / TorrServer",
+        en: "Successfully changed, restart TSR / TorrServer",
+        uk: "Успішно змінено, перезапустіть TSR / TorrServer",
       },
       app_settings_ts_status_name: {
-        ru: "Статус TorrServer",
-        en: "Status TorrServer",
-        uk: "Статус TorrServer",
+        ru: "Статус TSR / TorrServer",
+        en: "Status TSR / TorrServer",
+        uk: "Статус TSR / TorrServer",
       },
       app_settings_ts_status_installed_running: {
         ru: "✅ Запущен",
@@ -976,120 +991,120 @@
         uk: "🚫 Не встановлено",
       },
       app_settings_ts_status_install_prompt: {
-        ru: "Установите TorrServer, нажав кнопку запуска",
-        en: "Install TorrServer by clicking the start button",
-        uk: "Встановіть TorrServer, натиснувши кнопку запуску",
+        ru: "Установите TSR / TorrServer, нажав кнопку запуска",
+        en: "Install TSR / TorrServer by clicking the start button",
+        uk: "Встановіть TSR / TorrServer, натиснувши кнопку запуску",
       },
 
-      // Кнопки управления TorrServer
+      // Кнопки управления TSR / TorrServer
       app_settings_ts_start_name: {
-        ru: "▶️ Запуск TorrServer",
-        en: "▶️ Start TorrServer",
-        uk: "▶️ Запуск TorrServer",
+        ru: "▶️ Запуск TSR / TorrServer",
+        en: "▶️ Start TSR / TorrServer",
+        uk: "▶️ Запуск TSR / TorrServer",
       },
       app_settings_ts_stop_name: {
-        ru: "🛑 Остановка TorrServer",
-        en: "🛑 Stop TorrServer",
-        uk: "🛑 Зупинка TorrServer",
+        ru: "🛑 Остановка TSR / TorrServer",
+        en: "🛑 Stop TSR / TorrServer",
+        uk: "🛑 Зупинка TSR / TorrServer",
       },
       app_settings_ts_restart_name: {
-        ru: "🔁 Перезапуск TorrServer",
-        en: "🔁 Restart TorrServer",
-        uk: "🔁 Перезапуск TorrServer",
+        ru: "🔁 Перезапуск TSR / TorrServer",
+        en: "🔁 Restart TSR / TorrServer",
+        uk: "🔁 Перезапуск TSR / TorrServer",
       },
       app_settings_ts_check_update_name: {
-        ru: "🔍 Проверка обновлений TorrServer",
-        en: "🔍 Check TorrServer updates",
-        uk: "🔍 Перевірка оновлень TorrServer",
+        ru: "🔍 Проверка обновлений TSR / TorrServer",
+        en: "🔍 Check TSR / TorrServer updates",
+        uk: "🔍 Перевірка оновлень TSR / TorrServer",
       },
       app_settings_ts_open_path_name: {
-        ru: "📂 Открыть папку TorrServer",
-        en: "📂 Open TorrServer folder",
-        uk: "📂 Відкрити папку TorrServer",
+        ru: "📂 Открыть папку TSR / TorrServer",
+        en: "📂 Open TSR / TorrServer folder",
+        uk: "📂 Відкрити папку TSR / TorrServer",
       },
       app_settings_ts_open_web_name: {
-        ru: "🌐 Открыть веб TorrServer",
-        en: "🌐 Open TorrServer web",
-        uk: "🌐 Відкрити веб TorrServer",
+        ru: "🌐 Открыть веб TSR / TorrServer",
+        en: "🌐 Open TSR / TorrServer web",
+        uk: "🌐 Відкрити веб TSR / TorrServer",
       },
       app_settings_ts_uninstall_name: {
-        ru: "🗑️ Удалить TorrServer (полностью)",
-        en: "🗑️ Uninstall TorrServer (completely)",
-        uk: "🗑️ Видалити TorrServer (повністю)",
+        ru: "🗑️ Удалить TSR / TorrServer (полностью)",
+        en: "🗑️ Uninstall TSR / TorrServer (completely)",
+        uk: "🗑️ Видалити TSR / TorrServer (повністю)",
       },
       app_settings_ts_uninstall_keep_data_name: {
-        ru: "💾 Удалить TorrServer (сохранить данные)",
-        en: "💾 Uninstall TorrServer (keep data)",
-        uk: "💾 Видалити TorrServer (зберегти дані)",
+        ru: "💾 Удалить TSR / TorrServer (сохранить данные)",
+        en: "💾 Uninstall TSR / TorrServer (keep data)",
+        uk: "💾 Видалити TSR / TorrServer (зберегти дані)",
       },
       app_settings_ts_reinstall_name: {
-        ru: "🔄 Переустановить TorrServer",
-        en: "🔄 Reinstall TorrServer",
-        uk: "🔄 Перевстановити TorrServer",
+        ru: "🔄 Переустановить TSR / TorrServer",
+        en: "🔄 Reinstall TSR / TorrServer",
+        uk: "🔄 Перевстановити TSR / TorrServer",
       },
       app_settings_ts_reinstall_loading: {
-        ru: "Переустановка TorrServer...",
-        en: "Reinstalling TorrServer...",
-        uk: "Перевстановлення TorrServer...",
+        ru: "Переустановка TSR / TorrServer...",
+        en: "Reinstalling TSR / TorrServer...",
+        uk: "Перевстановлення TSR / TorrServer...",
       },
 
-      // Статусы загрузки TorrServer
+      // Статусы загрузки TSR / TorrServer
       app_settings_ts_start_loading: {
-        ru: "Выполняется запуск TorrServer",
-        en: "Starting TorrServer",
-        uk: "Виконується запуск TorrServer",
+        ru: "Выполняется запуск TSR / TorrServer",
+        en: "Starting TSR / TorrServer",
+        uk: "Виконується запуск TSR / TorrServer",
       },
       app_settings_ts_download_loading: {
-        ru: "Выполняется скачивание и запуск TorrServer",
-        en: "Downloading and starting TorrServer",
-        uk: "Виконується завантаження та запуск TorrServer",
+        ru: "Выполняется скачивание и запуск TSR / TorrServer",
+        en: "Downloading and starting TSR / TorrServer",
+        uk: "Виконується завантаження та запуск TSR / TorrServer",
       },
       app_settings_ts_stop_loading: {
-        ru: "Остановка TorrServer",
-        en: "Stopping TorrServer",
-        uk: "Зупинка TorrServer",
+        ru: "Остановка TSR / TorrServer",
+        en: "Stopping TSR / TorrServer",
+        uk: "Зупинка TSR / TorrServer",
       },
       app_settings_ts_restart_loading: {
-        ru: "Перезапуск TorrServer",
-        en: "Restarting TorrServer",
-        uk: "Перезапуск TorrServer",
+        ru: "Перезапуск TSR / TorrServer",
+        en: "Restarting TSR / TorrServer",
+        uk: "Перезапуск TSR / TorrServer",
       },
       app_settings_ts_check_update_loading: {
-        ru: "Проверка обновлений TorrServer",
-        en: "Checking TorrServer updates",
-        uk: "Перевірка оновлень TorrServer",
+        ru: "Проверка обновлений TSR / TorrServer",
+        en: "Checking TSR / TorrServer updates",
+        uk: "Перевірка оновлень TSR / TorrServer",
       },
       app_settings_ts_update_loading: {
-        ru: "Обновление TorrServer",
-        en: "Updating TorrServer",
-        uk: "Оновлення TorrServer",
+        ru: "Обновление TSR / TorrServer",
+        en: "Updating TSR / TorrServer",
+        uk: "Оновлення TSR / TorrServer",
       },
       app_settings_ts_uninstall_loading: {
-        ru: "Выполняется ПОЛНОЕ удаление TorrServer...",
-        en: "Performing COMPLETE uninstall of TorrServer...",
-        uk: "Виконується ПОВНЕ видалення TorrServer...",
+        ru: "Выполняется ПОЛНОЕ удаление TSR / TorrServer...",
+        en: "Performing COMPLETE uninstall of TSR / TorrServer...",
+        uk: "Виконується ПОВНЕ видалення TSR / TorrServer...",
       },
       app_settings_ts_uninstall_keep_data_loading: {
-        ru: "Выполняется удаление TorrServer...",
-        en: "Uninstalling TorrServer...",
-        uk: "Виконується видалення TorrServer...",
+        ru: "Выполняется удаление TSR / TorrServer...",
+        en: "Uninstalling TSR / TorrServer...",
+        uk: "Виконується видалення TSR / TorrServer...",
       },
       app_settings_ts_install_prompt: {
-        ru: "Сначала установите TorrServer, нажав на запуск",
-        en: "First install TorrServer by clicking start",
-        uk: "Спочатку встановіть TorrServer, натиснувши на запуск",
+        ru: "Сначала установите TSR / TorrServer, нажав на запуск",
+        en: "First install TSR / TorrServer by clicking start",
+        uk: "Спочатку встановіть TSR / TorrServer, натиснувши на запуск",
       },
 
-      // Обновления TorrServer
+      // Обновления TSR / TorrServer
       app_settings_ts_update_found_title: {
-        ru: "Найдено обновление TorrServer",
-        en: "TorrServer update found",
-        uk: "Знайдено оновлення TorrServer",
+        ru: "Найдено обновление TSR / TorrServer",
+        en: "TSR / TorrServer update found",
+        uk: "Знайдено оновлення TSR / TorrServer",
       },
       app_settings_ts_update_found_message: {
-        ru: "Найдено обновление TorrServer.",
-        en: "TorrServer update found.",
-        uk: "Знайдено оновлення TorrServer.",
+        ru: "Найдено обновление TSR / TorrServer.",
+        en: "TSR / TorrServer update found.",
+        uk: "Знайдено оновлення TSR / TorrServer.",
       },
       app_settings_ts_update_installed: {
         ru: "Установлена: {current_version}",
@@ -1976,7 +1991,7 @@
             type: "title",
           },
           field: {
-            name: "TorrServer",
+            name: "TSR / TorrServer",
           },
         })
         .addToQueue({
@@ -2392,6 +2407,31 @@
     const settingsTsManager = new SettingsManager("app_settings_ts");
 
     Promise.all([
+      settingsTsManager.loadAsyncSetting("tsEngine", {
+        order: 5.5,
+        param: {
+          name: "app_settings_ts_tsEngine",
+          type: "select",
+          values: { tsr: "TSR", matrix: "TorrServer MatriX" },
+        },
+        field: {
+          name: Lampa.Lang.translate("app_settings_ts_engine_name"),
+          description: Lampa.Lang.translate(
+            "app_settings_ts_engine_description",
+          ),
+        },
+        onChange: async function (value) {
+          const result = await window.electronAPI.torrServer.setEngine(value);
+          if (!result.success) {
+            localStorage.setItem(
+              "app_settings_ts_tsEngine",
+              await window.electronAPI.store.get("tsEngine"),
+            );
+            Lampa.Noty.show(result.message);
+          }
+          setTimeout(updateTsStatus, 100);
+        },
+      }),
       settingsTsManager.loadAsyncSetting("tsAutoStart", {
         order: 6,
         param: {
@@ -2440,6 +2480,16 @@
         },
         onChange: async function (value) {
           const useGst = value === "true";
+          if (
+            (await window.electronAPI.torrServer.getStatus()).engine === "tsr"
+          ) {
+            localStorage.setItem("app_settings_ts_tsUseGst", "false");
+            Lampa.Noty.show(
+              Lampa.Lang.translate("app_settings_ts_gst_matrix_only"),
+            );
+            Lampa.Settings.update();
+            return;
+          }
           await window.electronAPI.store.set("tsUseGst", useGst);
 
           // Проверяем, установлен ли TorrServer
@@ -2496,8 +2546,10 @@
               "--port",
               tsPort,
             ]);
-            Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
-            Lampa.Storage.set("torrserver_use_link", "one");
+            if (result.success) {
+              Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
+              Lampa.Storage.set("torrserver_use_link", "one");
+            }
 
             setTimeout(updateTsStatus, 1000);
 
@@ -2555,8 +2607,10 @@
               "--port",
               tsPort,
             ]);
-            Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
-            Lampa.Storage.set("torrserver_use_link", "one");
+            if (result.success) {
+              Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
+              Lampa.Storage.set("torrserver_use_link", "one");
+            }
 
             setTimeout(updateTsStatus, 1000);
             Lampa.Loading.stop();
@@ -2589,8 +2643,10 @@
               tsPort,
             ]);
 
-            Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
-            Lampa.Storage.set("torrserver_use_link", "one");
+            if (result.success) {
+              Lampa.Storage.set("torrserver_url", `http://localhost:${tsPort}`);
+              Lampa.Storage.set("torrserver_use_link", "one");
+            }
 
             setTimeout(updateTsStatus, 1000);
             Lampa.Loading.stop();

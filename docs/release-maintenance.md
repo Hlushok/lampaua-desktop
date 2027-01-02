@@ -234,6 +234,12 @@ or release rather than assuming the old acceptance covers changed binaries.
 
 ## After Publication
 
+When editing an existing draft through the GitHub API, send its intended
+`tag_name` explicitly with the body and re-read the draft by release ID.
+Confirm the tag before downloading or uploading pinned native inputs. During
+2.2.2 preparation, a body-only edit reset the draft to an `untagged-...` name;
+restoring `v2.2.2` recovered access without changing any uploaded bytes.
+
 Verify release tag SHA, every job, asset sizes/hashes, latest.yml version and
 installer SHA-512 against downloaded bytes. Verify a clean 1.5.24 upgrade in a
 disposable environment and a subsequent 2.x update. Record evidence, limitations

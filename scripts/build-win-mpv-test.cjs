@@ -384,6 +384,12 @@ async function main() {
     ...(process.env.GITHUB_ACTIONS === "true" ? ["--allow-no-hardware"] : []),
   ]);
   if (process.argv.includes("--stage-only")) return;
+  run(process.execPath, [
+    path.join(root, "scripts/verify-mpv-https.cjs"),
+    path.join(electronDirectory, "electron.exe"),
+    path.join(runtime, "native/mpv_addon.node"),
+    ...(process.env.GITHUB_ACTIONS === "true" ? ["--software-only"] : []),
+  ]);
   const { build, Platform, Arch } = require("electron-builder");
   const output = path.join(
     root,

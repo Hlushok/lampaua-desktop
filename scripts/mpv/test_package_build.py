@@ -213,6 +213,15 @@ class PackageBuildTests(unittest.TestCase):
     def test_packaging_reads_the_explicit_root_not_the_callers_directory(self):
         self.package_fixture(Path(self.temporary.name))
 
+    def test_packaging_preserves_diagnostic_report_without_treating_it_as_source(self):
+        report = {"passed": True, "alignedVectorMemoryMoves": 0, "unaligned512MemoryMoves": 2123}
+        (self.sources / "openssl-vector-moves.json").write_text(json.dumps(report))
+        manifest = self.package_fixture(self.root)
+        self.assertEqual(len(manifest["components"]), 8)
+        with package_build.tarfile.open(self.root / "dist/libmpv-own/lampaua-libmpv-x64-sources.tar.gz") as bundle:
+            saved = json.load(bundle.extractfile("lampaua-libmpv-sources/openssl-vector-moves.json"))
+        self.assertEqual(saved, report)
+
     def test_repository_check_fails_before_downloads_or_compilation(self):
         root = Path(self.temporary.name) / "not-a-checkout"
         scripts = Path(__file__).resolve().parent

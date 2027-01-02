@@ -3,6 +3,9 @@ const { ipcMain } = require("electron");
 const torrServerManager = require("../torrServerManager");
 
 function registerTorrServerHandlers() {
+  ipcMain.handle("torrserver-set-engine", async (_event, engine) =>
+    torrServerManager.setEngine(engine),
+  );
   // Запуск
   ipcMain.handle("torrserver-start", async (event, args) => {
     return await torrServerManager.start(args);

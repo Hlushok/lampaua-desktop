@@ -33,6 +33,15 @@ def update_native_ffmpeg_recipe(path):
     replace_once(path, "        --enable-opengl\n", "")
 
 
+def enable_openssl_unaligned_moves(path):
+    # GCC's Win64 SEH stack slots may be only 16-byte aligned even when
+    # AVX-512 intrinsics emit aligned 64-byte accesses (issue #52, PR54412).
+    # GNU as rewrites vector memory moves to their unaligned equivalents;
+    # crypto operations, CPU dispatch and TLS policy are unchanged.
+    replace_once(path, '        "CFLAGS=\'-DOSSL_CORE_NAMES_C\'"',
+                 '        "CFLAGS=\'-DOSSL_CORE_NAMES_C -Wa,-muse-unaligned-vector-move\'"')
+
+
 def replace_once(path, old, new):
     text = path.read_text(encoding="utf-8")
     if text.count(old) != 1:
@@ -87,6 +96,10 @@ def prepare(recipes, scripts, config, lock):
     for name in ("mpv", "ffmpeg"):
         if lock[name]["revision"] != config[name + "Commit"]:
             raise ValueError(f"Conflicting {name} pin")
+    if config.get("opensslUnalignedVectorMoves"):
+        if config.get("target") != "x86_64-w64-mingw32":
+            raise ValueError("OpenSSL unaligned vector moves require Windows x64 MinGW")
+        enable_openssl_unaligned_moves(recipes / "packages/openssl.cmake")
     if config.get("libdvdnavUpstreamedPatch"):
         if config["libdvdnavUpstreamedPatch"] != "0de3c620cf43ab6a0c5b9c6d89b1ade545afae42":
             raise ValueError("Unexpected upstream libdvdnav patch")

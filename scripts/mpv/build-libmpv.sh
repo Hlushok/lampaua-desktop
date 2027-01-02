@@ -39,6 +39,7 @@ sys.stdout.reconfigure(newline="\n")
 p = json.load(open(sys.argv[1]))
 for key in ('recipesRepository', 'recipesCommit', 'rustToolchain', 'windowsMetadataCommit', 'sourceLock'):
     print(p[key])
+print('true' if p.get('opensslUnalignedVectorMoves') else 'false')
 PY
 )
 # No upstream binary/source caches are restored in this workflow.
@@ -88,6 +89,9 @@ if [ "$phase" != compile ]; then
   if [ "$variant" = d3d11 ] || [ "$variant" = d3d11-next ]; then
     python3 "$LAMPAUA_MPV_SCRIPTS/seed_source_download.py" --work "$work" --lock "$root/build/${pins[4]}"
   fi
+  if [ "${pins[5]}" = true ]; then
+    python3 "$LAMPAUA_MPV_SCRIPTS/seed_gnu_sources.py" --work "$work" --lock "$root/build/${pins[4]}"
+  fi
   cmake --build "$work/build" --target "${source_targets[@]}" --parallel 2
   bash "$LAMPAUA_MPV_SCRIPTS/vendor-rust.sh" "$work/trees/subrandr"
 fi
@@ -101,6 +105,13 @@ if [ "$phase" = inputs ]; then
   exit 0
 fi
 cmake --build "$work/build" --target gcc --parallel 1
+if [ "${pins[5]}" = true ]; then
+  cmake --build "$work/build" --target openssl --parallel 1
+  python3 "$LAMPAUA_MPV_SCRIPTS/verify_openssl_vector_moves.py" \
+    --archive "$work/build/install/x86_64-w64-mingw32/lib/libcrypto.a" \
+    --prefix "$work/build/install/bin/cross-" \
+    --output "$LAMPAUA_MPV_SOURCES/openssl-vector-moves.json"
+fi
 cmake --build "$work/build" --target "$target" --parallel 1
 if [ "$target" = mpv ]; then
   python3 "$LAMPAUA_MPV_SCRIPTS/package_build.py" --work "$work" --root "$root" --variant "$variant"

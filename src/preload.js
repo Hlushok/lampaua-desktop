@@ -234,6 +234,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
 
   // Торрент сервер
   torrServer: {
+    setEngine: (engine) => ipcRenderer.invoke("torrserver-set-engine", engine),
     // Управление процессом
     start: (args) => ipcRenderer.invoke("torrserver-start", args),
     stop: () => ipcRenderer.invoke("torrserver-stop"),

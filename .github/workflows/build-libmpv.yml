@@ -13,9 +13,14 @@ on:
         type: choice
         options: [mpv, ngtcp2]
         default: mpv
+      recover_run:
+        description: "Repackage the preserved completed SDK from run 53298882908"
+        type: string
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   environment:
@@ -62,6 +67,7 @@ jobs:
           python3 -m unittest discover -s scripts/mpv -p 'test_*.py'
 
       - name: Download and verify pinned sources before compilation
+        if: inputs.recover_run == ''
         shell: bash
         env:
           LAMPAUA_MPV_TARGET: ${{ inputs.target }}
@@ -69,12 +75,36 @@ jobs:
         run: bash scripts/mpv/build-libmpv.sh
 
       - name: Compile ${{ inputs.variant }} Windows x64 libmpv
+        if: inputs.recover_run == ''
         shell: bash
         env:
           LAMPAUA_MPV_TARGET: ${{ inputs.target }}
           LAMPAUA_MPV_PHASE: compile
         run: |
           bash scripts/mpv/build-libmpv.sh
+
+      - name: Verify preserved completed build before recovery
+        if: inputs.recover_run != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RECOVER_RUN: ${{ inputs.recover_run }}
+        run: python3 scripts/mpv/recover_packaging.py --verify --run "$RECOVER_RUN"
+
+      - name: Download preserved completed SDK and corresponding sources
+        if: inputs.recover_run != ''
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: lampaua-libmpv-unpackaged-x64-d3d11-refresh
+          run-id: ${{ inputs.recover_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .cache/libmpv-recovery
+          digest-mismatch: error
+
+      - name: Package the preserved SDK without recompiling
+        if: inputs.recover_run != ''
+        shell: bash
+        run: python3 scripts/mpv/recover_packaging.py --package
 
       - name: Upload SDK and corresponding sources for verification
         if: inputs.target == 'mpv'

@@ -16,5 +16,6 @@
   "sourcePatches": {
     "mpv": []
   },
-  "recipeFfmpegOpenGLRemoved": true
+  "recipeFfmpegOpenGLRemoved": true,
+  "opensslUnalignedVectorMoves": true
 }

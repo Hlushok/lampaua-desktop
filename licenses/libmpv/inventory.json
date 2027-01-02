@@ -1,6 +1,6 @@
 {
-  "repositoryCommit": "95208c3a390539c9d9445ec0524d4dc6694ec6ec",
-  "dllSha256": "ce98d4861d5ab1afd145f83501906cb72c54f0e1ee574e26f6a4a61319dd36d2",
+  "repositoryCommit": "748fc1ad223725b35e8b8fca312bae6d54bfd119",
+  "dllSha256": "5271b7bada4558359ead1e775be4edd3cc9cd726d44d5bd2c4556d3195ec03d9",
   "pinnedInputs": 91,
   "components": [
     {
@@ -11,8 +11,8 @@
       "repository": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF.git",
       "submodules": [],
       "archive": "amf-headers.tar.gz",
-      "sha256": "d6f56751a0e48e42c24031e65d332a328764565c69a52beaf63a2971e5951f14",
-      "size": 1171086701,
+      "sha256": "0356da562d02669df5628c55a19f7b2a2624121bf87101698ba40276cee8c87b",
+      "size": 1171075792,
       "notices": [
         {
           "source": "amf-headers/LICENSE.txt",
@@ -36,8 +36,8 @@
       "repository": "https://github.com/google/angle.git",
       "submodules": [],
       "archive": "angle-headers.tar.gz",
-      "sha256": "2487c293f83c3f268156a2eccd178b7be9ff51acb88295bf8dd54d8fb83be58e",
-      "size": 43651445,
+      "sha256": "9b362c2400428d25d07e160d1c634e1a978bb607aa7adc0ee8e123ebb7617cc4",
+      "size": 43636491,
       "notices": [
         {
           "source": "angle-headers/LICENSE",
@@ -211,8 +211,8 @@
       "repository": "https://aomedia.googlesource.com/aom",
       "submodules": [],
       "archive": "aom.tar.gz",
-      "sha256": "66e01d3a38d363dcbd0d7d92d4263864171257f5cc12922979ceee4643d645e1",
-      "size": 17144354,
+      "sha256": "7b720041b19f84e2087c988ceb3a06391330798caef6e4b832d441db6ba18b29",
+      "size": 17145340,
       "notices": [
         {
           "source": "aom/LICENSE",
@@ -266,8 +266,8 @@
       "repository": "https://github.com/AviSynth/AviSynthPlus.git",
       "submodules": [],
       "archive": "avisynth-headers.tar.gz",
-      "sha256": "2214be4c47ad55bc00d6867e9fa20a3c2908f902383461da12944783263d7efc",
-      "size": 21526388,
+      "sha256": "2f77302c443e4bccc63fa79da44a77bf96eb588236771912d0ef1003a1cd38a9",
+      "size": 21526194,
       "notices": [
         {
           "source": "avisynth-headers/distrib/docs/english/source/avisynthdoc/license.rst",
@@ -285,8 +285,8 @@
       "repository": "https://github.com/google/brotli.git",
       "submodules": [],
       "archive": "brotli.tar.gz",
-      "sha256": "93eaa7b5d412a6542f307997892d516ee1b499f39163a62319d3ba37af7ae00c",
-      "size": 65665789,
+      "sha256": "2d05c52cc21968ab68e7b6a9829bbb1f13c0cee43161e7e6a1923e339de5bb3b",
+      "size": 65665903,
       "notices": [
         {
           "source": "brotli/LICENSE",
@@ -304,8 +304,8 @@
       "repository": "https://github.com/shinchiro/mpv-winbuild-cmake.git",
       "submodules": [],
       "archive": "build-recipes.tar.gz",
-      "sha256": "fe5402081fdbe386c01f58ec5e0efda7b5ace9024f7d40ab4ad61c0b01f84f80",
-      "size": 242769,
+      "sha256": "57ca156a00d2578fad82d23a02fe580c94e9fa93c434b33379778dbb0dedc079",
+      "size": 242973,
       "notices": []
     },
     {
@@ -323,8 +323,8 @@
         }
       ],
       "archive": "bzip2.tar.gz",
-      "sha256": "78410b4eb58ecf884b765fe833b224e9ee0efb8a19764dac38872bf9f749085c",
-      "size": 8317583,
+      "sha256": "753887f3531beb33e367df5761486766e6ef2e7aadcf11ed6dbfd907c50a51a2",
+      "size": 8317519,
       "notices": [
         {
           "source": "bzip2/COPYING",
@@ -378,8 +378,8 @@
       "repository": "https://github.com/c-ares/c-ares.git",
       "submodules": [],
       "archive": "c-ares.tar.gz",
-      "sha256": "c2ef25bc5cae872fea41638f71ddba2acbd216ae27d6b0b15179882276200746",
-      "size": 2618343,
+      "sha256": "939d8b615ad4476605289c950125b3032be99f545879c65f09ccccf7eae501d4",
+      "size": 2567536,
       "notices": [
         {
           "source": "c-ares/LICENSE.md",
@@ -397,8 +397,8 @@
       "repository": "https://github.com/microsoft/cppwinrt.git",
       "submodules": [],
       "archive": "cppwinrt.tar.gz",
-      "sha256": "7acc15c59354553cffbc0d1843fa36419395c2282d32424fa534df54765ad29e",
-      "size": 1945306,
+      "sha256": "1391c9e2718178a674440963e1a51845320dace363e7d01d23155650ee482878",
+      "size": 1945586,
       "notices": [
         {
           "source": "cppwinrt/LICENSE",
@@ -416,8 +416,8 @@
       "repository": "https://github.com/curl/curl.git",
       "submodules": [],
       "archive": "curl.tar.gz",
-      "sha256": "3c7bc166d55406d6a85280269c14c4dc57345b2e8b4e03b0ce9af11677504ee5",
-      "size": 10598132,
+      "sha256": "c323aa366e48551cca6e55babf4eded7f95ad03195eeec25e0641f58876c327f",
+      "size": 10597205,
       "notices": [
         {
           "source": "curl/COPYING",
@@ -435,8 +435,8 @@
       "repository": "https://code.videolan.org/videolan/dav1d.git",
       "submodules": [],
       "archive": "dav1d.tar.gz",
-      "sha256": "b62ea3415e9fbacbfbecd52a39f1ff7bbf207b2af76c39ca12508ed31de26e43",
-      "size": 4166973,
+      "sha256": "0be2907131d1f56699d24754e5eb70736485658f0232ed7db2f1a2169b1daf0e",
+      "size": 4166107,
       "notices": [
         {
           "source": "dav1d/COPYING",
@@ -454,8 +454,8 @@
       "repository": "https://github.com/saindriches/davs2.git",
       "submodules": [],
       "archive": "davs2.tar.gz",
-      "sha256": "50110ca76e3be48be8732e2eadd53d746f3bfb71924122dfe6e0b32daa232a00",
-      "size": 1405002,
+      "sha256": "b04868366c2a4b505fcce35ed68c52f0937a733276500af1d3bab99f1292d5a8",
+      "size": 1404853,
       "notices": [
         {
           "source": "davs2/COPYING",
@@ -473,8 +473,8 @@
       "repository": "https://github.com/fastfloat/fast_float.git",
       "submodules": [],
       "archive": "fast_float.tar.gz",
-      "sha256": "e935b06c78d56e1742ea615341bb1e372241fdf4a6f78c17ae5185d62dc1bde6",
-      "size": 450873,
+      "sha256": "2fd5c018f628813769a6cbf1c27be4beced94a1d30f02bd39dd08b2cff4716a7",
+      "size": 451002,
       "notices": [
         {
           "source": "fast_float/LICENSE-APACHE",
@@ -505,8 +505,8 @@
       "submodules": [],
       "sourceVersion": "N-131239-g76128e4db",
       "archive": "ffmpeg.tar.gz",
-      "sha256": "bef9396857b80fc3545b1badd7a424f1e51b346697b80b78183e1c1caa0fa16d",
-      "size": 45948117,
+      "sha256": "a3b93834771b12d550dc06cb8b7d711758f9907999220039445f4407534abe23",
+      "size": 45948005,
       "notices": [
         {
           "source": "ffmpeg/COPYING.GPLv2",
@@ -560,8 +560,8 @@
       "repository": "https://gitlab.freedesktop.org/fontconfig/fontconfig.git",
       "submodules": [],
       "archive": "fontconfig.tar.gz",
-      "sha256": "f90d5f3d27d6e2329ec5caef614c88b396f8205f9aff918849df12cd8fb9153e",
-      "size": 1840858,
+      "sha256": "8982acf6086429041e8bfb18395d2d972554cab96f880519ed4170fec5362960",
+      "size": 1838855,
       "notices": [
         {
           "source": "fontconfig/COPYING",
@@ -579,8 +579,8 @@
       "repository": "https://github.com/freetype/freetype.git",
       "submodules": [],
       "archive": "freetype2.tar.gz",
-      "sha256": "f6642223aef4a0b273f01ccbf6272c5f3b84a6fbbf85a832bb67adfd23c3af9d",
-      "size": 5973236,
+      "sha256": "4bea9d8f4362302a948351c68fa0152cf0032abef482f41129907f8217c7cc3f",
+      "size": 5971917,
       "notices": [
         {
           "source": "freetype2/LICENSE.TXT",
@@ -598,8 +598,8 @@
       "repository": "https://github.com/fribidi/fribidi.git",
       "submodules": [],
       "archive": "fribidi.tar.gz",
-      "sha256": "debcc22df2cdf4a7e6d0e9cf8351c05810fcd002f6add20f37c307a2dbda7673",
-      "size": 4527580,
+      "sha256": "c0afa00e152a48c0ab68328df43f9d9085a141260b5a64f3517460b7fe62b8bd",
+      "size": 4527574,
       "notices": [
         {
           "source": "fribidi/COPYING",
@@ -614,8 +614,8 @@
       "url": "https://ftp.gnu.org/gnu/binutils/binutils-2.45.1.tar.xz",
       "urlHash": "SHA512=ea030419eba387579ab717be7e3223fc99e93b586860b06003c12489f93441640d4082736f76aa5e98233db4f46e232f536a45e471486de1f5b64e1b827c167e",
       "archive": "gcc-binutils.tar.gz",
-      "sha256": "a012b56699360223c2f222d8b36754d9baa7a9413001e27af7dba6d2c2655548",
-      "size": 62047808,
+      "sha256": "c4f202f4efb727bb3675e1973e12b983e33ca16a41e3ec3c1aa1265f28342702",
+      "size": 62048079,
       "notices": [
         {
           "source": "gcc-binutils/COPYING",
@@ -672,8 +672,8 @@
       "url": "https://ftp.gnu.org/gnu/gcc/gcc-14.4.0/gcc-14.4.0.tar.xz",
       "urlHash": "SHA512=725ed8bdd43ef1726ffe8b5e8615a13e247fac9575b7626ae013a2975d000ea213212dc414b2f2631ac4785c1c8beca85555222faf9904d3b2fa6a3807a83a15",
       "archive": "gcc.tar.gz",
-      "sha256": "c64f8d221c3b6d82537455bc2026f294eeb7ee4ad170f894d24da2ec253fc031",
-      "size": 182852899,
+      "sha256": "de2827806fb28164902160bc8920ce68549dacc64bd8c443b7c249a00601de8d",
+      "size": 182858823,
       "notices": [
         {
           "source": "gcc/COPYING",
@@ -865,8 +865,8 @@
       "repository": "https://github.com/Dav1dde/glad.git",
       "submodules": [],
       "archive": "glad.tar.gz",
-      "sha256": "80153fa9115cea2cfd7336ca0c659954c96d3a047952cae30666b1760df678d6",
-      "size": 1512811,
+      "sha256": "55c33e14b2860571dd5bc746d1b1588bdfcd5a53616fe3d275299213e9f95133",
+      "size": 1513333,
       "notices": [
         {
           "source": "glad/LICENSE",
@@ -884,8 +884,8 @@
       "repository": "https://github.com/KhronosGroup/glslang.git",
       "submodules": [],
       "archive": "glslang.tar.gz",
-      "sha256": "0580eb9cf262ec5cfa57d809d18e59951d3c73aa4df24596527b38f0377fd8b5",
-      "size": 11565457,
+      "sha256": "a71382203f3c81094879aeb9f83266f5f44d8be76a759617d2675a46649c1d9e",
+      "size": 11565889,
       "notices": [
         {
           "source": "glslang/LICENSE.txt",
@@ -909,8 +909,8 @@
       "repository": "https://github.com/sekrit-twc/graphengine.git",
       "submodules": [],
       "archive": "graphengine.tar.gz",
-      "sha256": "ecbecccc7a60faa7e441e9fb9b0100fef9051f85effa39ccf7a89c096e3b885a",
-      "size": 163919,
+      "sha256": "cace5e8e23bcb98f6257bcc0973e580a2065ae2aecee223a866c96d4f28895e3",
+      "size": 163805,
       "notices": [
         {
           "source": "graphengine/COPYING",
@@ -928,8 +928,8 @@
       "repository": "https://github.com/harfbuzz/harfbuzz.git",
       "submodules": [],
       "archive": "harfbuzz.tar.gz",
-      "sha256": "a46ef3001e540795b238dbc95fe2be114756d9c14027ffdf4ca15d55e3afbad1",
-      "size": 73289736,
+      "sha256": "20aebd493e8a56db784d4824a77fabfcd3513a53b4c4567880daff64b5acf9d7",
+      "size": 73315179,
       "notices": [
         {
           "source": "harfbuzz/COPYING",
@@ -983,8 +983,8 @@
       "repository": "https://github.com/google/highway.git",
       "submodules": [],
       "archive": "highway.tar.gz",
-      "sha256": "c10e82519e2604097ad4f2a8b28c338c7c65d2836202d487118ca73479252418",
-      "size": 48651164,
+      "sha256": "e4a6f982ff853a715398c7f855d1d72b19ee822b3a5b1e803ccb6861f737818f",
+      "size": 48651116,
       "notices": [
         {
           "source": "highway/LICENSE",
@@ -1008,8 +1008,8 @@
       "repository": "https://gitlab.com/shinchiro/lame.git",
       "submodules": [],
       "archive": "lame.tar.gz",
-      "sha256": "27383de9e129558ca5f209624c364937e0fdd4e061fe863c9a8944e6822971de",
-      "size": 3253467,
+      "sha256": "1fb1b46017dc92bad98fa16d774ae8827c31c6c8aa5ee444cd9fcf71ae4a6dcf",
+      "size": 3253837,
       "notices": [
         {
           "source": "lame/COPYING",
@@ -1039,8 +1039,8 @@
       "repository": "https://github.com/mm2/Little-CMS.git",
       "submodules": [],
       "archive": "lcms2.tar.gz",
-      "sha256": "a1b2cd0121ab4068d46d435a3ad1c958f65c30b24c45c5625accc667faa6d2ca",
-      "size": 10393101,
+      "sha256": "d02d9b7ef3f6f5b1c326f3a70da680d3f1bdaaaa470eaef343e305cd38763dd0",
+      "size": 10393123,
       "notices": [
         {
           "source": "lcms2/LICENSE",
@@ -1076,8 +1076,8 @@
       "repository": "https://github.com/libarchive/libarchive.git",
       "submodules": [],
       "archive": "libarchive.tar.gz",
-      "sha256": "19a31c3af85d3b90be6985f42cdcae1885a4a291211007220656ac2f31146e28",
-      "size": 14491561,
+      "sha256": "ed5cc502853556ec9a92cde39b168313906be15e0b39aefb30d28fa4c34d556a",
+      "size": 14484446,
       "notices": [
         {
           "source": "libarchive/COPYING",
@@ -1095,8 +1095,8 @@
       "repository": "https://github.com/xqq/libaribcaption.git",
       "submodules": [],
       "archive": "libaribcaption.tar.gz",
-      "sha256": "b2fd1f827e02eb37094cccd9e6e53f4c02a3a1998e49f859a0065c218a2b25ae",
-      "size": 729931,
+      "sha256": "a62d85fa452d177dcc647c463dbd5ef83fc01bdde0c89dfd29029ea62c68bea3",
+      "size": 728454,
       "notices": [
         {
           "source": "libaribcaption/LICENSE",
@@ -1114,8 +1114,8 @@
       "repository": "https://github.com/libass/libass.git",
       "submodules": [],
       "archive": "libass.tar.gz",
-      "sha256": "a5df92c671640c7c41fea1d5cfe8dc7f3f16d2978290c47df7d353510e08acd5",
-      "size": 831324,
+      "sha256": "40bf42c9737e027d54e327d5dd8908617b416fa591ba07e690cdd6b4ee1b9264",
+      "size": 831526,
       "notices": [
         {
           "source": "libass/COPYING",
@@ -1133,8 +1133,8 @@
       "repository": "https://code.videolan.org/videolan/libbluray.git",
       "submodules": [],
       "archive": "libbluray.tar.gz",
-      "sha256": "6d3c060681cdff72454d757d604df375eb72b65b036d37cacbc0fbbf9210dfbf",
-      "size": 1746840,
+      "sha256": "bd2a30c7266ef4cf4c343f5026921e639ddc5d3b07ae277a3d785f38158c7a03",
+      "size": 1746933,
       "notices": [
         {
           "source": "libbluray/COPYING",
@@ -1158,8 +1158,8 @@
       "repository": "https://github.com/alexmarsev/libbs2b.git",
       "submodules": [],
       "archive": "libbs2b.tar.gz",
-      "sha256": "916690df24dd78704730785dda5b89b05b4ce5bb7b82981773d703223e76efcf",
-      "size": 933252,
+      "sha256": "0f559579af3d137156290b16d75b2a7c638eb9c725b7170efc21fbc2fb240bad",
+      "size": 933268,
       "notices": [
         {
           "source": "libbs2b/COPYING",
@@ -1177,8 +1177,8 @@
       "repository": "https://code.videolan.org/videolan/libdvdcss.git",
       "submodules": [],
       "archive": "libdvdcss.tar.gz",
-      "sha256": "132ef686832b53c0cc8ea0c601c14d76cf4351e48badeb15701cfebe837967de",
-      "size": 252608,
+      "sha256": "61a30f63de9a083bcb48839064781915daae0c8510e0278cd415b66f61388de2",
+      "size": 252614,
       "notices": [
         {
           "source": "libdvdcss/COPYING",
@@ -1196,8 +1196,8 @@
       "repository": "https://code.videolan.org/videolan/libdvdnav.git",
       "submodules": [],
       "archive": "libdvdnav.tar.gz",
-      "sha256": "f683b20e55aeb3f6585648f1b2ecd939f1689edd082d61038eac92958704ca47",
-      "size": 405716,
+      "sha256": "96cdc5e8b54c2b622a3caf00b402544285dc0728611c60ff75a8c4d6f808d4c0",
+      "size": 405118,
       "notices": [
         {
           "source": "libdvdnav/COPYING",
@@ -1215,8 +1215,8 @@
       "repository": "https://code.videolan.org/videolan/libdvdread.git",
       "submodules": [],
       "archive": "libdvdread.tar.gz",
-      "sha256": "f0d70912ae653ddabb835a1a768af83733fbc76358aed846ac7ed3b460177979",
-      "size": 321897,
+      "sha256": "929ae5f4c69853b3d16af984e8832bd76ca76acc5d447dcfd4b58c184d99d17c",
+      "size": 321772,
       "notices": [
         {
           "source": "libdvdread/COPYING",
@@ -1231,8 +1231,8 @@
       "url": "https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.19.1.tar.gz",
       "urlHash": "SHA256=9A06844846D664D7122161700C10A64480D7C7BCEAD3091925A785B38C91EDAB",
       "archive": "libiconv.tar.gz",
-      "sha256": "b7a2eec67baf632bff46450bf51dc46d3a4eff998d09e69f6978184ba4a0f723",
-      "size": 6349462,
+      "sha256": "aa9a31e100240601f552254d4fb2b57edfcaf75dda65d985ebd0ecb854e63aa1",
+      "size": 6351127,
       "notices": [
         {
           "source": "libiconv/COPYING",
@@ -1262,8 +1262,8 @@
       "repository": "https://github.com/libjpeg-turbo/libjpeg-turbo.git",
       "submodules": [],
       "archive": "libjpeg.tar.gz",
-      "sha256": "90c36486354b4132f694c9023af828a1949d440d3d763374f0ece57981882d5b",
-      "size": 5636020,
+      "sha256": "2f6ec747724b675683743c1c533d3f7cce44edf661312bc0f70d334a521bd8a5",
+      "size": 5636370,
       "notices": [
         {
           "source": "libjpeg/LICENSE.md",
@@ -1305,8 +1305,8 @@
       "repository": "https://github.com/libjxl/libjxl.git",
       "submodules": [],
       "archive": "libjxl.tar.gz",
-      "sha256": "4a79d81402a2c1df77eb51886547b88e686f92b42a79871c8dcdfb1282a55806",
-      "size": 4140902,
+      "sha256": "70e406feeb059f212d518cd386a705699ca4ffe95ef3fb4730772e01cd1d2745",
+      "size": 4140591,
       "notices": [
         {
           "source": "libjxl/LICENSE",
@@ -1342,8 +1342,8 @@
       "repository": "https://github.com/Konstanty/libmodplug.git",
       "submodules": [],
       "archive": "libmodplug.tar.gz",
-      "sha256": "c05ff404f89c48bca77748d6e123e74a07ab26b7bb58dced5722b3c70fd46fc4",
-      "size": 522586,
+      "sha256": "c92e91ea59b8185e3cbd5c611685d071d245540133c6586a55320a78a4291f95",
+      "size": 522621,
       "notices": [
         {
           "source": "libmodplug/COPYING",
@@ -1361,8 +1361,8 @@
       "repository": "https://github.com/hoene/libmysofa.git",
       "submodules": [],
       "archive": "libmysofa.tar.gz",
-      "sha256": "bac53171e44a4d749f3513eb3c39ec8da48305c9032e52e49235a99bb18a62d9",
-      "size": 403129287,
+      "sha256": "1fc1fc12599922ed4823c94c26531cda9b4c6ec6d59249e82e887908ae7ba593",
+      "size": 403129333,
       "notices": [
         {
           "source": "libmysofa/LICENSE",
@@ -1437,8 +1437,8 @@
       "url": "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.10+release.autotools.tar.gz",
       "urlHash": "SHA256=976D259288C40CD285771F77D09EFF3D02514511D5677ECFCFB53BE5013317E2",
       "archive": "libopenmpt.tar.gz",
-      "sha256": "e4b8a7708f0de5849c3e56093562b73f975e37d600366ba85232511bc9a44ad3",
-      "size": 2005585,
+      "sha256": "20e14e628a3122a85b0d5d3e82d53d6aafd85d56cc299cc94e8d5f343c905014",
+      "size": 2004179,
       "notices": [
         {
           "source": "libopenmpt/LICENSE",
@@ -1468,8 +1468,8 @@
       "repository": "https://github.com/haasn/libplacebo.git",
       "submodules": [],
       "archive": "libplacebo.tar.gz",
-      "sha256": "0d8468937f0f55f6e8825217816ed76946ec1bbd0b40e7061b586a83642a5413",
-      "size": 2383402,
+      "sha256": "dd89ab53bac4f0c135b131906dfef23e10d6b0561865d7bcab49bbee367e6c08",
+      "size": 2383696,
       "notices": [
         {
           "source": "libplacebo/LICENSE",
@@ -1493,8 +1493,8 @@
       "repository": "https://github.com/glennrp/libpng.git",
       "submodules": [],
       "archive": "libpng.tar.gz",
-      "sha256": "baa930af437bc48ad34fec2e97611aa2f8cc8d2fddea2c7ca083033204e037f9",
-      "size": 2583341,
+      "sha256": "e0ca411b9b442b116b8edbcf1123aef0fc55514d1dd8a916e9298e9808140b92",
+      "size": 2583352,
       "notices": [
         {
           "source": "libpng/LICENSE.md",
@@ -1543,8 +1543,8 @@
         }
       ],
       "archive": "libpsl.tar.gz",
-      "sha256": "cd0816b121095a6220f178d477c84312663fb096b1cbd58b339d4f8c5e9ec44f",
-      "size": 10927841,
+      "sha256": "7548c85bc7c9f437592604868b0d12216e0d94330c17ab8ee390749be818944d",
+      "size": 10927884,
       "notices": [
         {
           "source": "libpsl/LICENSE",
@@ -1574,8 +1574,8 @@
       "repository": "https://github.com/libsndfile/libsamplerate.git",
       "submodules": [],
       "archive": "libsamplerate.tar.gz",
-      "sha256": "29d013578a3e5c561fa479f449c78f91253a53a0693951b2b49770a033aacc83",
-      "size": 8175202,
+      "sha256": "58d5bdabcc5faca12dcdf1676f91c7337bd7f9960f47ba252384004480009ca4",
+      "size": 8174999,
       "notices": [
         {
           "source": "libsamplerate/COPYING",
@@ -1599,8 +1599,8 @@
       "repository": "https://github.com/libsdl-org/SDL.git",
       "submodules": [],
       "archive": "libsdl2.tar.gz",
-      "sha256": "119be27b0e17e980215870aba599ac610ae3739b05b4b98ecb21566f69137f23",
-      "size": 17320343,
+      "sha256": "85e6a24c1e6dc4f66b48a8f92caa239a2298971d349d74e61fe128c02b273254",
+      "size": 17322852,
       "notices": [
         {
           "source": "libsdl2/LICENSE.txt",
@@ -1672,8 +1672,8 @@
       "repository": "https://github.com/saitoha/libsixel.git",
       "submodules": [],
       "archive": "libsixel.tar.gz",
-      "sha256": "ed4c02e557d54ce365738eeb3c452bf73bf1a7e4b8a35999bdc75f604662165f",
-      "size": 9985858,
+      "sha256": "07f1e61d8846a66490bc1cd6ca468cba5d6ca48e9f81d1c1e4df96194a78487f",
+      "size": 9986275,
       "notices": [
         {
           "source": "libsixel/LICENSE",
@@ -1751,8 +1751,8 @@
       "repository": "https://gitlab.com/shinchiro/soxr.git",
       "submodules": [],
       "archive": "libsoxr.tar.gz",
-      "sha256": "e1c1672c8a4f9b82f5e92cf90ff6a54114261cd3e8f2035da95728b3f6d29ba1",
-      "size": 371427,
+      "sha256": "2e1e5ae8811c02c7539b07731c78a8e3b3f3f502c0f38ec7190700240a764c38",
+      "size": 371448,
       "notices": [
         {
           "source": "libsoxr/COPYING.LGPL",
@@ -1789,8 +1789,8 @@
         }
       ],
       "archive": "libsrt.tar.gz",
-      "sha256": "93039f49748e291f4ea80fd0ceb1b457d5839b621bb13380d2ea102e83043662",
-      "size": 4613466,
+      "sha256": "08734cda006e66311e4e15a49618c29413154e2e541896299b54018fc8990e84",
+      "size": 4613837,
       "notices": [
         {
           "source": "libsrt/LICENSE",
@@ -1814,8 +1814,8 @@
       "repository": "https://gitlab.com/libssh/libssh-mirror.git",
       "submodules": [],
       "archive": "libssh.tar.gz",
-      "sha256": "07e26d54ed8fbc14f8c23ae3cf0112777c7038a9f0014cf2ccce78a8301e9c2a",
-      "size": 3014747,
+      "sha256": "f4f1523d9dcb054bf3d54be4075fbe4a62269111238246889e372fb32f2836e1",
+      "size": 3014001,
       "notices": [
         {
           "source": "libssh/COPYING",
@@ -1839,8 +1839,8 @@
       "repository": "https://code.videolan.org/videolan/libudfread.git",
       "submodules": [],
       "archive": "libudfread.tar.gz",
-      "sha256": "66693917988905715c712518b476cebc32de8541122abca8b349e94a5c845455",
-      "size": 284351,
+      "sha256": "e1c29178cecb3ebc582b84501c6f6a2c953beec8d191ba6247549dd7bc70a312",
+      "size": 284455,
       "notices": [
         {
           "source": "libudfread/COPYING",
@@ -1858,8 +1858,8 @@
       "repository": "https://github.com/adah1972/libunibreak.git",
       "submodules": [],
       "archive": "libunibreak.tar.gz",
-      "sha256": "1f80f70d5d249f3dc1e13413cccbb6d62d48dee432e5b829a91482c8ad7daa64",
-      "size": 777344,
+      "sha256": "a56baf45222421ec47775b03d92b509f1f8f8b1664bcaa759afab133a4cf17dc",
+      "size": 777378,
       "notices": [
         {
           "source": "libunibreak/LICENCE",
@@ -1877,8 +1877,8 @@
       "repository": "https://github.com/intel/libva.git",
       "submodules": [],
       "archive": "libva.tar.gz",
-      "sha256": "300edba53354ce4cb5760fe12222329028a901fc48ebdd412719b89be7bb67ef",
-      "size": 753427,
+      "sha256": "713ef365b84c4dd82a6402949dd7688a9522b78af8ae5791bc4a9e84247a5753",
+      "size": 753595,
       "notices": [
         {
           "source": "libva/COPYING",
@@ -1896,8 +1896,8 @@
       "repository": "https://github.com/intel/libvpl.git",
       "submodules": [],
       "archive": "libvpl.tar.gz",
-      "sha256": "d4432581a9f5fea84db0d9e0c41863f727f35423a28c6e543258b23b0ebcacbd",
-      "size": 25058510,
+      "sha256": "bcc282e3337a2eb7ba33af7bff5ea899df5f5c8a367ac5b341a72d32e5edda6b",
+      "size": 25058145,
       "notices": [
         {
           "source": "libvpl/LICENSE",
@@ -2005,8 +2005,8 @@
       "repository": "https://chromium.googlesource.com/webm/libvpx.git",
       "submodules": [],
       "archive": "libvpx.tar.gz",
-      "sha256": "dd811fd00841a298aa81bca30cb4cd16ff6e246d730f8cda9a1498c1116cddef",
-      "size": 13181741,
+      "sha256": "f25dae8fba36f2ce29134ab0f13e796714e0c5e1d52ce41808dff1e8efb4565a",
+      "size": 13181737,
       "notices": [
         {
           "source": "libvpx/LICENSE",
@@ -2054,8 +2054,8 @@
       "repository": "https://chromium.googlesource.com/webm/libwebp.git",
       "submodules": [],
       "archive": "libwebp.tar.gz",
-      "sha256": "83778b7871b5e0e583db9b573c45d2d164fb0da15dbec650bfa4f5812c3c5ca2",
-      "size": 7500004,
+      "sha256": "1ba344a6a2b5fbec6ab7a02a86ba62e80e70995c4f1b8bb320914642fe616efd",
+      "size": 7499774,
       "notices": [
         {
           "source": "libwebp/COPYING",
@@ -2073,8 +2073,8 @@
       "repository": "https://github.com/GNOME/libxml2.git",
       "submodules": [],
       "archive": "libxml2.tar.gz",
-      "sha256": "711aad9f142bd85180c33117f2606ad3682fdfcbbab771dc84dfb18f163e9d78",
-      "size": 6454310,
+      "sha256": "8f8023ebe04582940c36c1dd815831d9e12eb44a3d355de2118b4ee37d7049e0",
+      "size": 6455649,
       "notices": [
         {
           "source": "libxml2/Copyright",
@@ -2104,8 +2104,8 @@
       "repository": "https://github.com/sekrit-twc/zimg.git",
       "submodules": [],
       "archive": "libzimg.tar.gz",
-      "sha256": "31e4cd36fbba3d2ee7bb6f27a6d44d0dd3a6de20dd498a884ce7ab425037de40",
-      "size": 731197,
+      "sha256": "9d8f85e4ef0c7ec51063a84d77060b06f160875a5bf723fa75d6fb0243f7707e",
+      "size": 731647,
       "notices": [
         {
           "source": "libzimg/COPYING",
@@ -2129,8 +2129,8 @@
       "repository": "https://github.com/zapping-vbi/zvbi.git",
       "submodules": [],
       "archive": "libzvbi.tar.gz",
-      "sha256": "39b38b15f03918c4661293cfef0c7e38e4af1107645f6029295a48c3a4197638",
-      "size": 2206095,
+      "sha256": "8c86708c746b970bf5810e9a792204d3a500e5df21d3f9cfc01d210a650d8747",
+      "size": 2206308,
       "notices": [
         {
           "source": "libzvbi/COPYING.md",
@@ -2148,8 +2148,8 @@
       "repository": "https://github.com/openresty/luajit2.git",
       "submodules": [],
       "archive": "luajit.tar.gz",
-      "sha256": "1f42ad1fe7a62e9832d465255c5cf09eceb5e8d014e01a38c5595c57f7185623",
-      "size": 2681270,
+      "sha256": "676b8b26f14ecc88ca0aa237a812d1a74966c48c812c72f3665d9e8a5904c525",
+      "size": 2681030,
       "notices": [
         {
           "source": "luajit/COPYRIGHT",
@@ -2164,8 +2164,8 @@
       "url": "https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz",
       "urlHash": "SHA1=4924676a9bae5db58ef129dc1cebce3baa3c4b5d",
       "archive": "lzo.tar.gz",
-      "sha256": "2258809e834daf3bd25ecdc11fe5887eb58436591d9165b6d5ca6990dce7b5ba",
-      "size": 713089,
+      "sha256": "bfa258ab1d2e594f0f113746d2fd854940edbb7b51da8ba726a9babbd69d4e15",
+      "size": 713078,
       "notices": [
         {
           "source": "lzo/COPYING",
@@ -2183,8 +2183,8 @@
       "repository": "https://github.com/mingw-w64/mingw-w64.git",
       "submodules": [],
       "archive": "mingw-w64.tar.gz",
-      "sha256": "cf5eb9b04a6ba11b381af633ef18de0a63582ca103d1df3496611bc3e4a15731",
-      "size": 35175089,
+      "sha256": "6e7af306d0f07ea1404e0699e85ab71917cbf38d83ffdce46ee734ad1b33b713",
+      "size": 35176325,
       "notices": [
         {
           "source": "mingw-w64/COPYING",
@@ -2257,15 +2257,15 @@
     {
       "name": "mpv-effective",
       "baseRevision": "26d96d4092fd89037b14eb8cf6d873bda23e0a05",
-      "baseArchiveSha256": "85315fe1169a9ccd7e785c23924f9cc02ef23823b2f0461a3a18f5bdf117c6ed",
+      "baseArchiveSha256": "b061498997a5f86a1e2d74e832c44d0c3d9fa7890e5e0b965a2905c782fef729",
       "patches": [],
       "sourceVersionSuffix": "-lampaua-d3d11",
       "sourceVersion": "v0.42.0-321-g26d96d409-lampaua-d3d11",
       "nativeD3d11": true,
       "effectiveTreeSha256": "eb8329206dd40673a921410659e2277be85c518f2e64ff43706a42d1fc285982",
       "archive": "mpv-effective.tar.gz",
-      "sha256": "83d7cbcfe370a86d6cbd3602a062a376a61cf2775cf8c9103c80306e1891f591",
-      "size": 7952922,
+      "sha256": "c8808787117b6c3a4a4c16292391b7897a81191f4ea54c0448a00b2614f12c5b",
+      "size": 7953150,
       "notices": [
         {
           "source": "mpv/Copyright",
@@ -2296,8 +2296,8 @@
       "submodules": [],
       "sourceVersion": "v0.42.0-321-g26d96d409",
       "archive": "mpv.tar.gz",
-      "sha256": "85315fe1169a9ccd7e785c23924f9cc02ef23823b2f0461a3a18f5bdf117c6ed",
-      "size": 15966512,
+      "sha256": "b061498997a5f86a1e2d74e832c44d0c3d9fa7890e5e0b965a2905c782fef729",
+      "size": 15966037,
       "notices": [
         {
           "source": "mpv/Copyright",
@@ -2327,8 +2327,8 @@
       "repository": "https://codeberg.org/ccxvii/mujs.git",
       "submodules": [],
       "archive": "mujs.tar.gz",
-      "sha256": "c744c4585c3849b0633b8e528021c2ecd8166aa3c644a92b7932af0c9db93eb6",
-      "size": 969325,
+      "sha256": "8cec394b599b9a11754770c89102380d57aabab6d7cc757b3034a1e21b06fd2a",
+      "size": 969318,
       "notices": [
         {
           "source": "mujs/COPYING",
@@ -2352,8 +2352,8 @@
       "repository": "https://github.com/nghttp2/nghttp2.git",
       "submodules": [],
       "archive": "nghttp2.tar.gz",
-      "sha256": "42468086a22cc63d38885b12b8e1c138094dd72979f96a8f35080e60e8376b6d",
-      "size": 2665665,
+      "sha256": "a52478dae7b294a5792dea3dbdc88446aecdc580cc580fb6c3fe5fb9ff02ce43",
+      "size": 2667488,
       "notices": [
         {
           "source": "nghttp2/COPYING",
@@ -2397,8 +2397,8 @@
         }
       ],
       "archive": "nghttp3.tar.gz",
-      "sha256": "b2f33b14652111568cc23df011d0bd953459875a3a0f86a8af03e6bfb84a0658",
-      "size": 849552,
+      "sha256": "ac555399ffccfcafa9f89ffbd49dd0884aaea4439ea696f59d4206aa29bc4e20",
+      "size": 849636,
       "notices": [
         {
           "source": "nghttp3/COPYING",
@@ -2428,8 +2428,8 @@
       "repository": "https://github.com/ngtcp2/ngtcp2.git",
       "submodules": [],
       "archive": "ngtcp2.tar.gz",
-      "sha256": "5d4475d381d1464d8b14ff8031db78351efb75639c30c6d2133c3d8f83b0ee56",
-      "size": 1865852,
+      "sha256": "9b961ba98aec9bacdd49fc2e1a9f38231ccfcec3b00276c721c99b41a525fc01",
+      "size": 1866422,
       "notices": [
         {
           "source": "ngtcp2/COPYING",
@@ -2453,8 +2453,8 @@
       "repository": "https://github.com/FFmpeg/nv-codec-headers.git",
       "submodules": [],
       "archive": "nvcodec-headers.tar.gz",
-      "sha256": "f1cca4db9de581cc87ff1838f97a11cef52c95aac89526868f1eae6e7657d52b",
-      "size": 209508,
+      "sha256": "fd08f5dccd6e0ad3ccf702d35c4f17435ac165bd0c375a9124768d3f977f6c28",
+      "size": 209412,
       "notices": []
     },
     {
@@ -2465,8 +2465,8 @@
       "repository": "https://github.com/xiph/ogg.git",
       "submodules": [],
       "archive": "ogg.tar.gz",
-      "sha256": "b85eb348bb06386baadaa0e15f11922b72fa473e2777e231c8976172afa00756",
-      "size": 584147,
+      "sha256": "c626aca4fff5e4a23f9f7087d173c6b730f19d96408aa32a4b938b08d0745f74",
+      "size": 583997,
       "notices": [
         {
           "source": "ogg/COPYING",
@@ -2484,8 +2484,8 @@
       "repository": "https://github.com/kcat/openal-soft.git",
       "submodules": [],
       "archive": "openal-soft.tar.gz",
-      "sha256": "181881e7eb480998d6c4691f376030ea58af337b38a8fb503b589ca84d812ec1",
-      "size": 3720644,
+      "sha256": "ad3a28826de105890b0c86f39a3fa1c74de68a063b51d77a1174f8a1207c125f",
+      "size": 3717685,
       "notices": [
         {
           "source": "openal-soft/COPYING",
@@ -2533,8 +2533,8 @@
       "repository": "https://github.com/openssl/openssl.git",
       "submodules": [],
       "archive": "openssl.tar.gz",
-      "sha256": "3d84f5213748c254a9b62b484b3f1f6dfcb9cee5da55ca09e97f5a47fb3f8f75",
-      "size": 117462582,
+      "sha256": "dc4e06411cff973d60369a6cb4930cd9240de4adf1054c34518c513e470b4d8f",
+      "size": 117458405,
       "notices": [
         {
           "source": "openssl/LICENSE.txt",
@@ -2561,8 +2561,8 @@
       "url": "https://media.xiph.org/opus/models/opus_data-8a07d57c4fce6fb30f23b3e0d264004e04f1d7b421f5392ef61543d021a439af.tar.gz",
       "urlHash": "SHA256=8a07d57c4fce6fb30f23b3e0d264004e04f1d7b421f5392ef61543d021a439af",
       "archive": "opus-dnn.tar.gz",
-      "sha256": "d2c0450647f3d017a1b5e75b6adc4b97ab60bdcf600976f38b203343b2224165",
-      "size": 167965781,
+      "sha256": "5ff64503d9184818b03fb39d3fae30831d4c585c6dc16e865f2ab919f0420c1b",
+      "size": 167965780,
       "notices": []
     },
     {
@@ -2573,8 +2573,8 @@
       "repository": "https://github.com/xiph/opus.git",
       "submodules": [],
       "archive": "opus.tar.gz",
-      "sha256": "55b5dd117fe8348c433035e68c2c5cde549a1b9fecddc143d68312c4f70154d8",
-      "size": 11429318,
+      "sha256": "13f037272016dc2fdd82f1a476c23d2d45154b761212da96dab70b5eca41dfff",
+      "size": 11430084,
       "notices": [
         {
           "source": "opus/COPYING",
@@ -2598,8 +2598,8 @@
       "repository": "https://github.com/breakfastquay/rubberband.git",
       "submodules": [],
       "archive": "rubberband.tar.gz",
-      "sha256": "e78155b898386317ff3232b6a2af7a95227da8dc0a5df5c18a574890b4a9d2f8",
-      "size": 717163,
+      "sha256": "6b2ebc3d395938a7a26b4fd7213a1d49a4a0a6a90fea53fd89858b9292190462",
+      "size": 717180,
       "notices": [
         {
           "source": "rubberband/COPYING",
@@ -2626,8 +2626,8 @@
       "url": "rustup:nightly-2026-12-29:rust-src",
       "urlHash": "",
       "archive": "rust-standard-library.tar.gz",
-      "sha256": "362752b25adf57caeeb003ae34f4cfc96e4f1c9c36348cf5e875b6d335fb724f",
-      "size": 11905501,
+      "sha256": "291be2afbd4b90c85d4298f0896a4d288e764ce0abb0a5bca6e3c841811727b1",
+      "size": 11906233,
       "notices": [
         {
           "source": "rust-standard-library/library/backtrace/LICENSE-APACHE",
@@ -3101,8 +3101,8 @@
       "repository": "https://github.com/google/shaderc.git",
       "submodules": [],
       "archive": "shaderc.tar.gz",
-      "sha256": "64e5818dd40be9af03f1bc36a0f191d6eaff2ea5c55d60e14febc7042cd47f89",
-      "size": 626318,
+      "sha256": "914cce4e7807f30dc592160a43e5ec1479d81ab08f0e39cb1799301ba92f8ea1",
+      "size": 626546,
       "notices": [
         {
           "source": "shaderc/LICENSE",
@@ -3138,8 +3138,8 @@
       "repository": "https://github.com/xiph/speex.git",
       "submodules": [],
       "archive": "speex.tar.gz",
-      "sha256": "8d1ab964c5d4bff54828ca3319d7ab850fbbff0a7e6484d02c68df06e89e1247",
-      "size": 2326478,
+      "sha256": "cd6a27bd01373be5ba3b4c2b554baea501f91bd5e100cdae5ef47853d6211dbe",
+      "size": 2326688,
       "notices": [
         {
           "source": "speex/COPYING",
@@ -3157,8 +3157,8 @@
       "repository": "https://github.com/KhronosGroup/SPIRV-Cross.git",
       "submodules": [],
       "archive": "spirv-cross.tar.gz",
-      "sha256": "fbe63292265978774bb99aaa4e4c9fba968da02acabd02a9477845ac13363c26",
-      "size": 5361656,
+      "sha256": "afcf7f870dc621dea5b6ee6dd0b23ab168fcaf6cdad997ab5670fa279919c1d4",
+      "size": 5362703,
       "notices": [
         {
           "source": "spirv-cross/LICENSE",
@@ -3176,8 +3176,8 @@
       "repository": "https://github.com/KhronosGroup/SPIRV-Headers.git",
       "submodules": [],
       "archive": "spirv-headers.tar.gz",
-      "sha256": "975d35a081e14b195a77d665091e16ba0fcf558bcafb4d283f46386eea75f810",
-      "size": 1175619,
+      "sha256": "4040e75e35ae8b1f4f3cd61b357301857181076d05301d2b9ed2abc22a8e52fc",
+      "size": 1175858,
       "notices": [
         {
           "source": "spirv-headers/LICENSE",
@@ -3195,8 +3195,8 @@
       "repository": "https://github.com/KhronosGroup/SPIRV-Tools.git",
       "submodules": [],
       "archive": "spirv-tools.tar.gz",
-      "sha256": "7d09c0c601975c2ade761f0631255b266e77958a5f6098513193758f85f92c7c",
-      "size": 9087523,
+      "sha256": "26c9e05075e5abeb7d34fd230e5ae24a0281f55bb2e5c6c5276a2f4e4497c74f",
+      "size": 9088037,
       "notices": [
         {
           "source": "spirv-tools/LICENSE",
@@ -3215,8 +3215,8 @@
     {
       "name": "subrandr-crates",
       "archive": "subrandr-crates.tar.gz",
-      "sha256": "a1aa1383fc0a0fa71fceac7299bf7b189fa21c677d388cfc858cccff1175312f",
-      "size": 58889371,
+      "sha256": "6bf42ee92355985284873fe282265cd23eae85b838baea9b320045b2277ef2bc",
+      "size": 58885212,
       "cargoLockSha256": "67eac5608b98706aea0fd5c543110e15c671ccabb2a413fe754ebf390b796f17",
       "notices": [
         {
@@ -5863,8 +5863,8 @@
       "repository": "https://github.com/afishhh/subrandr.git",
       "submodules": [],
       "archive": "subrandr.tar.gz",
-      "sha256": "0e29558cfa40ddbf53cd12ca7a065edf86e134e4f0fa829c74d572e310507634",
-      "size": 987178,
+      "sha256": "6cc1f7d3f86b50bcfba9a06d7a5159782e9c8d03512e2c1de977390f54b7c6bf",
+      "size": 985308,
       "notices": [
         {
           "source": "subrandr/LICENSE",
@@ -5882,8 +5882,8 @@
       "repository": "https://github.com/AOMediaCodec/SVT-AV1.git",
       "submodules": [],
       "archive": "svtav1.tar.gz",
-      "sha256": "97a77c302759e3fa9034723bebfc3439a4eba82b6b223c1e8fa4b9944c12f383",
-      "size": 24022197,
+      "sha256": "dbde888c970092df5459d0ba6d4e84e9e41b52bf3efe7a5b1ba1b62cced51b91",
+      "size": 24020575,
       "notices": [
         {
           "source": "svtav1/LICENSE-BSD2.md",
@@ -5919,8 +5919,8 @@
       "repository": "https://github.com/uavs3/uavs3d.git",
       "submodules": [],
       "archive": "uavs3d.tar.gz",
-      "sha256": "b6e9f0365c86ce2d5ca5296a0bb338b724ecf98078c00b9abcb88d4a3ec855bf",
-      "size": 1407668,
+      "sha256": "287f2d16665972119919d69f1394eff1b15d99bdf4f64abfe5d379b3cd0bbf1d",
+      "size": 1407526,
       "notices": [
         {
           "source": "uavs3d/COPYING",
@@ -5938,8 +5938,8 @@
       "repository": "https://gitlab.freedesktop.org/uchardet/uchardet.git",
       "submodules": [],
       "archive": "uchardet.tar.gz",
-      "sha256": "61880e89dd983761be9e1b3b926ba31929c05933a97127878ec1c4166700a427",
-      "size": 1120029,
+      "sha256": "3b25ba49c25ca32f5aef3a1b8f9a1488ff02049722734b53b70919152495b676",
+      "size": 1119514,
       "notices": [
         {
           "source": "uchardet/COPYING",
@@ -5957,8 +5957,8 @@
       "repository": "https://github.com/vapoursynth/vapoursynth.git",
       "submodules": [],
       "archive": "vapoursynth.tar.gz",
-      "sha256": "4d13eb0b7d41eab6885887a6ae5b602e4af9252f84a23eabb44c04804a1e0339",
-      "size": 3970995,
+      "sha256": "9097ea82ec69a5f35e6b01594fb282acdc0493f55a3532449395917896ea4884",
+      "size": 3970852,
       "notices": [
         {
           "source": "vapoursynth/COPYING.LESSER",
@@ -5976,8 +5976,8 @@
       "repository": "https://github.com/xiph/vorbis.git",
       "submodules": [],
       "archive": "vorbis.tar.gz",
-      "sha256": "bd159294d53f440c51ff22ef9003bf2e4f7a40e55a5783f95ad1c155c4509806",
-      "size": 2745756,
+      "sha256": "14813b7f6cbf1743fd8cab6ba51d6b842002113bf39381eba0e6f604c14eff60",
+      "size": 2745714,
       "notices": [
         {
           "source": "vorbis/COPYING",
@@ -6001,8 +6001,8 @@
       "repository": "https://github.com/KhronosGroup/Vulkan-Headers.git",
       "submodules": [],
       "archive": "vulkan-header.tar.gz",
-      "sha256": "2affb00cf16ee99e43f71e684b0ccf2c76f5378b4eab8ddea2ab3095c6c103ab",
-      "size": 7850823,
+      "sha256": "58e39d8a32cc9ae6899760bcf6b6ca35fd212d3a4c6da489fc3603845e048f4d",
+      "size": 7851053,
       "notices": [
         {
           "source": "vulkan-header/LICENSE.md",
@@ -6020,8 +6020,8 @@
       "repository": "https://github.com/KhronosGroup/Vulkan-Loader.git",
       "submodules": [],
       "archive": "vulkan.tar.gz",
-      "sha256": "4bc021151742d9ece9db7acd45a331d1d4db20e3a1b797c53b7393e53a5d738b",
-      "size": 4029937,
+      "sha256": "ad81867373cf22a79ac6923412574b5833ea2e1a0e68f7fa682187be9209ccb9",
+      "size": 4029792,
       "notices": [
         {
           "source": "vulkan/LICENSE.txt",
@@ -6036,8 +6036,8 @@
       "url": "https://github.com/microsoft/windows-rs/tree/642aca37075f2091a0950b4ea79f35a7ead43460",
       "urlHash": "",
       "archive": "windows-metadata.tar.gz",
-      "sha256": "3e1948708d9c255c86a2e2ec63496faad39df6039dc739825d42c8a4f479f8ad",
-      "size": 1408585,
+      "sha256": "83cde85e4a6fd0ce2d627f79f2eb13f30ab5e784d391bf5cb45310e701e3559e",
+      "size": 1408569,
       "notices": [
         {
           "source": "windows-metadata/license-apache-2.0",
@@ -6061,8 +6061,8 @@
       "repository": "https://code.videolan.org/videolan/x264.git",
       "submodules": [],
       "archive": "x264.tar.gz",
-      "sha256": "9ef47c2a4f9c59cb4e398a20704c0f770d88299b89eaf3c49ac87aa6bcff77ee",
-      "size": 2429473,
+      "sha256": "78410e1ae1496ea65b0e10e3e448dbf8b1b2609de478cc82bffbdc015fe6902a",
+      "size": 2429707,
       "notices": [
         {
           "source": "x264/COPYING",
@@ -6080,8 +6080,8 @@
       "repository": "https://github.com/Multicorewareinc/x265.git",
       "submodules": [],
       "archive": "x265.tar.gz",
-      "sha256": "7eb21284246f4b8533f5a27624f21f00f5590a56b96a7cf974e9df401f20abbd",
-      "size": 9919681,
+      "sha256": "e32e139065750217d5044af1003f4090fbee67e072ce7c3aba1f96a416d9dcf6",
+      "size": 9919290,
       "notices": [
         {
           "source": "x265/COPYING",
@@ -6111,8 +6111,8 @@
       "repository": "https://github.com/Cyan4973/xxHash.git",
       "submodules": [],
       "archive": "xxhash.tar.gz",
-      "sha256": "554937663bcce80d74449852b77347d24d828c52c5439cab3f4c27ac874f71a5",
-      "size": 2572701,
+      "sha256": "2414e3edb91530f86823fc479393b5a41b8e2aed6c3fb4faed4183e84d329a0d",
+      "size": 2572660,
       "notices": [
         {
           "source": "xxhash/LICENSE",
@@ -6148,8 +6148,8 @@
       "repository": "https://github.com/tukaani-project/xz.git",
       "submodules": [],
       "archive": "xz.tar.gz",
-      "sha256": "84f3b044f7f266b804338a38c9076ef4d470a257cc19da6165652316a1653be1",
-      "size": 3873520,
+      "sha256": "6681ff7c36c626fac4fd01a7f510c33bbbf3c4f43f74a3e9a85f898e1bb71df3",
+      "size": 3873517,
       "notices": [
         {
           "source": "xz/COPYING",
@@ -6197,8 +6197,8 @@
       "repository": "https://github.com/zlib-ng/zlib-ng.git",
       "submodules": [],
       "archive": "zlib.tar.gz",
-      "sha256": "686dc0ef801a6601c7ecc64795697974a219a7c803bf35b342cc8a78c447ea1b",
-      "size": 5626655,
+      "sha256": "594ef88bcf9bea80d7e83bc905e95089d1efc55f4b5ad7a1a86d8865edce43bd",
+      "size": 5621367,
       "notices": [
         {
           "source": "zlib/LICENSE.md",
@@ -6216,8 +6216,8 @@
       "repository": "https://github.com/meta/zstd.git",
       "submodules": [],
       "archive": "zstd.tar.gz",
-      "sha256": "5ef88021e768cc27b6652d6205e88873d69f62cd5a2624ff6e45d247b0181bed",
-      "size": 6020431,
+      "sha256": "28e9f44c7027e7e6daa8615f4e6ed1bdf4f97ae5c40d81cd43ce9c484d894dc7",
+      "size": 6020429,
       "notices": [
         {
           "source": "zstd/COPYING",
