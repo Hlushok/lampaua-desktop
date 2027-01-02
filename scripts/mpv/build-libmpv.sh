@@ -39,6 +39,7 @@ sys.stdout.reconfigure(newline="\n")
 p = json.load(open(sys.argv[1]))
 for key in ('recipesRepository', 'recipesCommit', 'rustToolchain', 'windowsMetadataCommit', 'sourceLock'):
     print(p[key])
+print('true' if p.get('opensslUnalignedVectorMoves') else 'false')
 PY
 )
 # No upstream binary/source caches are restored in this workflow.
@@ -101,6 +102,13 @@ if [ "$phase" = inputs ]; then
   exit 0
 fi
 cmake --build "$work/build" --target gcc --parallel 1
+if [ "${pins[5]}" = true ]; then
+  cmake --build "$work/build" --target openssl --parallel 1
+  python3 "$LAMPAUA_MPV_SCRIPTS/verify_openssl_vector_moves.py" \
+    --archive "$work/build/install/x86_64-w64-mingw32/lib/libcrypto.a" \
+    --prefix "$work/build/install/bin/x86_64-w64-mingw32-" \
+    --output "$LAMPAUA_MPV_SOURCES/openssl-vector-moves.json"
+fi
 cmake --build "$work/build" --target "$target" --parallel 1
 if [ "$target" = mpv ]; then
   python3 "$LAMPAUA_MPV_SCRIPTS/package_build.py" --work "$work" --root "$root" --variant "$variant"
