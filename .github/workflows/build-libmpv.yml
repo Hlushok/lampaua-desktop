@@ -99,6 +99,7 @@ jobs:
           run-id: ${{ inputs.recover_run }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: .cache/libmpv-recovery
+          digest-mismatch: error
 
       - name: Package the preserved SDK without recompiling
         if: inputs.recover_run != ''
