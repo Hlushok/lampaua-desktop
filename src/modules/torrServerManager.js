@@ -1165,4 +1165,106 @@ class TorrServerManager {
 }
 
 const torrServerManager = new TorrServerManager();
-module.exports = torrServerManager;
+let tsr;
+function getTsr() {
+  if (!tsr) {
+    const { TsrManager } = require("./tsrManager");
+    tsr = new TsrManager({
+      app,
+      store,
+      downloadFile:
+        torrServerManager.downloadFileWithProgress.bind(torrServerManager),
+      notify: torrServerManager.notifyListeners.bind(torrServerManager),
+    });
+  }
+  return tsr;
+}
+function selectedServer() {
+  // Stop/status always address the process we own, even after settings import.
+  if (torrServerManager.process) return torrServerManager;
+  if (tsr?.process) return tsr;
+  return store.get("tsEngine", "matrix") === "tsr"
+    ? getTsr()
+    : torrServerManager;
+}
+const delegated = new Set([
+  "getPlatformInfo",
+  "ensureDirectories",
+  "getLatestRelease",
+  "download",
+  "start",
+  "stop",
+  "restart",
+  "reinstall",
+  "uninstall",
+  "isInstalled",
+  "checkForUpdate",
+  "update",
+  "getVersion",
+  "getServerInfo",
+  "checkGstSupport",
+]);
+const mutations = new Set([
+  "download",
+  "start",
+  "stop",
+  "restart",
+  "reinstall",
+  "uninstall",
+  "update",
+]);
+let activeOperations = 0;
+module.exports = new Proxy(torrServerManager, {
+  get(target, name) {
+    if (name === "setEngine")
+      return async (engine) => {
+        if (!["tsr", "matrix"].includes(engine))
+          return { success: false, message: "Невідомий торрент-сервер" };
+        if (engine === "tsr" && !require("./tsrManager").assetName())
+          return {
+            success: false,
+            message: "TSR недоступний для цієї архітектури",
+          };
+        if (
+          activeOperations ||
+          target.downloadProgress ||
+          tsr?.busy ||
+          tsr?.starting
+        )
+          return {
+            success: false,
+            message: "Зачекайте завершення встановлення сервера",
+          };
+        if (target.process) await target.stop();
+        if (tsr?.process) await tsr.stop();
+        store.set("tsEngine", engine);
+        return { success: true, engine };
+      };
+    if (name === "getStatus")
+      return () => {
+        const selected = selectedServer();
+        return {
+          ...selected.getStatus(),
+          engine: selected === target ? "matrix" : "tsr",
+        };
+      };
+    if (delegated.has(name))
+      return (...args) => {
+        const selected = selectedServer();
+        if (mutations.has(name)) {
+          activeOperations++;
+          try {
+            return Promise.resolve(selected[name](...args)).finally(
+              () => activeOperations--,
+            );
+          } catch (error) {
+            activeOperations--;
+            throw error;
+          }
+        }
+        return selected[name](...args);
+      };
+    const value = target[name];
+    return typeof value === "function" ? value.bind(target) : value;
+  },
+});

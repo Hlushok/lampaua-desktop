@@ -34,6 +34,12 @@ const store = new Store({
 console.log(`📁 Store location: ${store.path}`);
 
 const normalizedLampaUrl = normalizeLampaUrl(store.get("lampaUrl"));
+if (!store.has("tsEngine")) {
+  // Existing managed MatriX installations keep their executable and database.
+  const existing = store.get("tsPath") || store.get("tsVersion");
+  const supported = !(process.platform === "win32" && process.arch !== "x64");
+  store.set("tsEngine", existing || !supported ? "matrix" : "tsr");
+}
 if (store.get("lampaUrl") !== normalizedLampaUrl) {
   store.set("lampaUrl", normalizedLampaUrl);
 }
