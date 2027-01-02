@@ -10,7 +10,7 @@ import tempfile
 
 def verify(archive, prefix, output):
     members = subprocess.check_output([prefix + "ar", "t", str(archive)], text=True).splitlines()
-    matches = [name for name in members if name.endswith("aes_vaes512_intrinsics.o")]
+    matches = [name for name in members if re.search(r"(?:^|-)aes_vaes512_intrinsics\.(?:o|obj)$", name)]
     if len(matches) != 1:
         raise ValueError("Expected exactly one VAES512 intrinsics object")
     member = matches[0]
