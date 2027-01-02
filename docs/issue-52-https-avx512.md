@@ -43,9 +43,9 @@ packaging checks software mode; workstation acceptance checks both modes.
 
 ## Acceptance and delivery
 
-- Native compilation and archive-instruction verification: passed in run `53298882908`; packaging recovery pending.
+- Native compilation and archive-instruction verification: passed in run `53298882908`; packaging recovery passed in `53311720502`.
 - Published 2.2.1 control on maintainer CPU: six HTTPS attempts passed.
-- New DLL HTTPS, normal HTTPS media, color, 4K playback and timeline: pending.
+- New DLL HTTPS: six attempts passed on maintainer Intel i7-8650U in software/D3D11 modes. HTTPS neutral 1080p/4K HDR decoding and color checks passed in both modes. Final packaged-app playback and timeline remain pending.
 - Standard 2.2.2 Windows installer/portable and corresponding sources: pending.
 - Reporter Ryzen acceptance: pending after delivery of the ordinary update.
 
@@ -81,3 +81,8 @@ a regression test also checks the diagnostic report remains in the source
 bundle. Recovery run `53311236302` verifies the exact original run, artifact
 identity and unchanged native configuration before repackaging the unchanged
 DLL. It records both compilation and packaging provenance and runs no compiler.
+Recovery first needed corrections for the existing environment receipt and the
+captured Cargo lock used by the source audit. Final recovery `53311720502`
+completed successfully at commit `748fc1ad223725b35e8b8fca312bae6d54bfd119`.
+The DLL SHA-256 is
+`5271b7bada4558359ead1e775be4edd3cc9cd726d44d5bd2c4556d3195ec03d9`.

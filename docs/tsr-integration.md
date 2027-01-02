@@ -52,6 +52,11 @@ Windows binary (`.cache/tsr-ui-1798898741920/results.json`). Failed local
 start/restart/reinstall operations preserve the previously configured Lampa
 server URL.
 
-Packaged application UI, native playback/seek through TSR and final release
-bytes remain pending. Author performance claims are not independent Desktop
+The new native DLL (`5271b7bada4558359ead1e775be4edd3cc9cd726d44d5bd2c4556d3195ec03d9`)
+also decoded the private test torrent through TSR in software and D3D11 modes.
+Both returned a different decoded frame after an exact seek to two seconds
+(`.cache/tsr-native-result.json`).
+
+Packaged application UI and final release bytes remain pending.
+Author performance claims are not independent Desktop
 Windows measurements; no speed multiplier is asserted by this integration.
