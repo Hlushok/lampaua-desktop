@@ -57,6 +57,9 @@ also decoded the private test torrent through TSR in software and D3D11 modes.
 Both returned a different decoded frame after an exact seek to two seconds
 (`.cache/tsr-native-result.json`).
 
-Packaged application UI and final release bytes remain pending.
+The ordinary packaged 2.2.2 application also passed actual UI installation,
+start, switching to MatriX with the owned TSR process stopped, and returning
+to the retained TSR installation (`.cache/tsr-ui-1798902551589/results.json`).
+Final tagged-release byte verification remains pending.
 Author performance claims are not independent Desktop
 Windows measurements; no speed multiplier is asserted by this integration.

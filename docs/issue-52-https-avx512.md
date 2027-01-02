@@ -45,8 +45,8 @@ packaging checks software mode; workstation acceptance checks both modes.
 
 - Native compilation and archive-instruction verification: passed in run `53298882908`; packaging recovery passed in `53311720502`.
 - Published 2.2.1 control on maintainer CPU: six HTTPS attempts passed.
-- New DLL HTTPS: six attempts passed on maintainer Intel i7-8650U in software/D3D11 modes. HTTPS neutral 1080p/4K HDR decoding and color checks passed in both modes. Final packaged-app playback and timeline remain pending.
-- Standard 2.2.2 Windows installer/portable and corresponding sources: pending.
+- New DLL HTTPS: six attempts passed on maintainer Intel i7-8650U in software/D3D11 modes. HTTPS neutral 1080p/4K HDR decoding and color checks passed in both modes. The packaged app also passed actual HTTPS playback with `d3d11va`, neutral-color/black-bar pixel checks and timeline QA.
+- Standard 2.2.2 preview Windows installer/portable: passed 924 packaged-file hashes, production flags and KinoHub icons. All platform builds passed in run `53313130392` (attempt 2). SDK and both corresponding-source parts were independently audited and preserved by successful run `53313858333`. Final tagged-release byte verification remains pending.
 - Reporter Ryzen acceptance: pending after delivery of the ordinary update.
 
 Published 2.2.1 assets and installed production profiles are not modified.
