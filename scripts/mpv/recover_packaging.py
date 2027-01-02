@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import tarfile
 import urllib.request
 
 from capture_source import digest
@@ -63,6 +64,25 @@ def recover():
             raise ValueError(f"Recovery would overwrite an existing input: {entry.name}")
         shutil.move(str(entry), str(destination))
     sources = work / "sources"
+    # Packaging rechecks the exact vendored Cargo.lock from the original tree.
+    # Restore that file from the already captured, checksum-verified source.
+    crates = json.loads((sources / "subrandr-crates.tar.json").read_text())
+    archive = sources / "subrandr-crates.tar.gz"
+    if crates["archive"] != archive.name or digest(archive) != crates["sha256"]:
+        raise ValueError("Changed preserved Rust crate source archive")
+    subrandr = json.loads((sources / "projects/subrandr.json").read_text())
+    tree = work / "trees/subrandr"
+    if Path(subrandr["source"]).resolve() != tree.resolve():
+        raise ValueError("Unexpected original Rust source location")
+    with tarfile.open(archive) as bundle:
+        member = bundle.getmember("Cargo.lock")
+        if not member.isfile() or member.size > 4 * 1024**2:
+            raise ValueError("Invalid preserved Cargo lock")
+        lock = bundle.extractfile(member).read()
+    tree.mkdir(parents=True, exist_ok=True)
+    (tree / "Cargo.lock").write_bytes(lock)
+    if digest(tree / "Cargo.lock") != crates["cargoLockSha256"]:
+        raise ValueError("Preserved Cargo lock checksum mismatch")
     report = json.loads((sources / "openssl-vector-moves.json").read_text())
     if not report["passed"] or report["alignedVectorMemoryMoves"] != 0 or report["unaligned512MemoryMoves"] <= 0:
         raise ValueError("Original OpenSSL instruction check did not pass")
