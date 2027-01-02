@@ -55,9 +55,13 @@ def recover():
     if not extracted.is_dir():
         raise ValueError("Unexpected preserved artifact layout")
     work = root / WORK
-    if work.exists():
-        raise ValueError("Recovery destination already exists")
-    shutil.move(str(extracted), str(work))
+    # Environment preflight already creates work/environment.json.
+    work.mkdir(parents=True, exist_ok=True)
+    for entry in extracted.iterdir():
+        destination = work / entry.name
+        if destination.exists():
+            raise ValueError(f"Recovery would overwrite an existing input: {entry.name}")
+        shutil.move(str(entry), str(destination))
     sources = work / "sources"
     report = json.loads((sources / "openssl-vector-moves.json").read_text())
     if not report["passed"] or report["alignedVectorMemoryMoves"] != 0 or report["unaligned512MemoryMoves"] <= 0:

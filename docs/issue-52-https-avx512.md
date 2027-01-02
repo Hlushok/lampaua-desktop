@@ -43,7 +43,7 @@ packaging checks software mode; workstation acceptance checks both modes.
 
 ## Acceptance and delivery
 
-- Native rebuild and archive-instruction verification: pending.
+- Native compilation and archive-instruction verification: passed in run `53298882908`; packaging recovery pending.
 - Published 2.2.1 control on maintainer CPU: six HTTPS attempts passed.
 - New DLL HTTPS, normal HTTPS media, color, 4K playback and timeline: pending.
 - Standard 2.2.2 Windows installer/portable and corresponding sources: pending.
@@ -67,5 +67,17 @@ but stopped at our new inspection because Win64 names the archive member
 `libcrypto-lib-aes_vaes512_intrinsics.obj`, whereas the initial checker expected
 `.o`. Corrected the member recognition and added positive/negative inspection
 tests. The aligned-spill rejection remains in place. Native build `53298882908`
-uses commit `c463612037ba76f3b0e8626eaaa227364a28546b`; its complete SDK/source
-and instruction-check acceptance are pending.
+uses commit `c463612037ba76f3b0e8626eaaa227364a28546b`. Compilation completed
+all 709 mpv targets. The actual OpenSSL object passed inspection with zero
+aligned vector memory moves and 2,123 unaligned AVX-512 memory moves.
+
+The run then failed in `package_build.py`: the new instruction-check report
+was incorrectly read as a source receipt (`KeyError: 'name'`). The completed
+SDK and corresponding captured sources were preserved in artifact
+`18470257626`, digest
+`a3863f6af416017ccb30424bfbefc81fd0da8a4400fa1862712a78680a0c2772`.
+Packaging now selects source records by their `name` and `archive` fields;
+a regression test also checks the diagnostic report remains in the source
+bundle. Recovery run `53311236302` verifies the exact original run, artifact
+identity and unchanged native configuration before repackaging the unchanged
+DLL. It records both compilation and packaging provenance and runs no compiler.
