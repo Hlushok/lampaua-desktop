@@ -74,7 +74,8 @@ def package(work, root, variant="baseline"):
     config_path, destination = variant_paths(root, variant)
     config = load_config(config_path)
     sources = work / "sources"
-    receipts = [json.loads(path.read_text()) for path in sorted(sources.glob("*.json"))]
+    records = [json.loads(path.read_text()) for path in sorted(sources.glob("*.json"))]
+    receipts = [record for record in records if "name" in record and "archive" in record]
     names = {item["name"] for item in receipts}
     for required in ("mpv", "ffmpeg", "gcc", "gcc-binutils", "mingw-w64", "subrandr-crates", "rust-standard-library", "windows-metadata"):
         if required not in names:
